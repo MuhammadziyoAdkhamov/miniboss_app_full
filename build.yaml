@@ -1,0 +1,8 @@
+targets:
+  $default:
+    builders:
+      json_serializable:
+        options:
+          # Javob modellari faqat o'qiladi. So'rov (Input) modellari
+          # `toJson` ni qo'lda yozadi: sana formati, enum `wire`, `round()`.
+          create_to_json: false

@@ -1,0 +1,434 @@
+{
+  "@@locale": "uz",
+  "appTitle": "MINIBOSS TIKUVSEX",
+  "loading": "Yuklanmoqda",
+  "retry": "Qayta urinish",
+  "add": "Qo'shish",
+  "edit": "Tahrirlash",
+  "delete": "O'chirish",
+  "cancel": "Bekor qilish",
+  "close": "Yopish",
+  "save": "Saqlash",
+  "saving": "Saqlanmoqda",
+  "saved": "Saqlandi",
+  "deleted": "O'chirildi",
+  "search": "Qidirish",
+  "nothingFound": "Hech narsa topilmadi",
+  "more": "Yana",
+  "all": "Hammasi",
+  "allBranches": "Hammasi",
+  "branch": "Filial",
+  "profile": "Profil",
+  "logout": "Chiqish",
+  "viewOnly": "Faqat ko'rish",
+  "pickBranchToEdit": "Qo'shish va tahrirlash uchun tepadan filialni tanlang",
+  "noInternet": "Internet yo'q",
+  "fieldRequired": "To'ldiring",
+  "mustBePositive": "0 dan katta bo'lishi kerak",
+  "confirmDeleteMessage": "«{what}» o'chirilsinmi? Bu amalni qaytarib bo'lmaydi.",
+  "@confirmDeleteMessage": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "date": "Sana",
+  "note": "Izoh",
+  "name": "Nomi",
+  "color": "Rangi",
+  "phone": "Telefon",
+  "fullName": "F.I.Sh.",
+  "currency": "Valyuta",
+  "currencyUzs": "so'm",
+  "currencyUsd": "$",
+  "qty": "Dona",
+  "pcsUnit": "dona",
+  "total": "Jami",
+  "amount": "Summa",
+  "period": "Davr",
+  "month": "Oy",
+  "monthNames": "Yanvar,Fevral,Mart,Aprel,May,Iyun,Iyul,Avgust,Sentabr,Oktabr,Noyabr,Dekabr",
+  "positionLabel": "Lavozim",
+  "statusLabel": "Holati",
+  "rateLine": "kurs {rate}",
+  "@rateLine": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "approxUzs": "≈ {amount} (kurs {rate})",
+  "@approxUzs": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "rateLoading": "Kurs olinmoqda…",
+  "errorNoInternet": "Internet yo'q. Qayta urinib ko'ring",
+  "errorForbidden": "Bu amalga ruxsatingiz yo'q",
+  "errorRateLimited": "15 daqiqadan keyin urinib ko'ring",
+  "errorServer": "Serverda xato, keyinroq urinib ko'ring",
+  "errorUnknown": "Xatolik yuz berdi",
+  "errorInvalidCredentials": "Login yoki parol noto'g'ri",
+  "imageTooLarge": "Rasm hajmi 5 MB dan oshmasligi kerak",
+  "roleBoss": "Boshliq",
+  "roleHeadManager": "Bosh manager",
+  "roleAssistantManager": "Yordamchi manager",
+  "roleStorekeeper": "Omborchi",
+  "roleSeller": "Sotuvchi",
+  "stageBichuv": "Bichuv",
+  "stageOverlok": "Overlok",
+  "stageTikuv": "Tikuv",
+  "stageRaspa": "Raspa",
+  "stageChistka": "Chistka",
+  "stagePiston": "Piston",
+  "stageDazmol": "Dazmol",
+  "stageUpakovka": "Upakovka",
+  "posBichuvchi": "Bichuvchi",
+  "posOverlokchi": "Overlokchi",
+  "posTikuvchi": "Tikuvchi",
+  "posRaspachi": "Raspachi",
+  "posChistkachi": "Chistkachi",
+  "posPistonchi": "Pistonchi",
+  "posDazmolchi": "Dazmolchi",
+  "posUpakovkachi": "Upakovkachi",
+  "navHome": "Bosh sahifa",
+  "navStats": "Statistika",
+  "navProduction": "Ishlab chiqarish",
+  "navWarehouse": "Ombor",
+  "navMaterials": "Xomashyo",
+  "navExpenses": "Xarajatlar",
+  "navFinished": "Tayyor mahsulot",
+  "navWorkers": "Hodimlar",
+  "navModels": "Modellar",
+  "navPayroll": "Oylik",
+  "navSales": "Sotuv",
+  "navSellerStock": "Zaxiram va narxlar",
+  "navCustomers": "Mijozlar",
+  "navUsers": "Foydalanuvchilar",
+  "navActivity": "Faoliyat lentasi",
+  "navAssistantsActivity": "Yordamchilar faoliyati",
+  "loginSubtitle": "Tikuv sexi boshqaruvi",
+  "password": "Parol",
+  "showPassword": "Parolni ko'rsatish",
+  "hidePassword": "Parolni yashirish",
+  "signIn": "Kirish",
+  "pageNotFound": "Sahifa topilmadi",
+  "goHome": "Bosh sahifaga",
+  "newBatch": "Yangi partiya",
+  "batch": "Partiya",
+  "batchCode": "Kod",
+  "model": "Model",
+  "cutQty": "Bichilgan",
+  "cutQtyShort": "bichilgan",
+  "stagesWaiting": "Bosqichlarda kutayotgan",
+  "statusOpen": "Ochiq",
+  "statusClosed": "Yakunlangan",
+  "emptyBatches": "Hali partiya yo'q",
+  "modelNotChosen": "Model tanlanmagan",
+  "openBatches": "Ochiq partiyalar",
+  "waitingInStages": "Bosqichlarda kutayotgan",
+  "todayDone": "Bugun bajarilgan ish",
+  "noLotsWithStock": "Qoldig'i bor xomashyo yo'q. Avval xomashyo qo'shing",
+  "addLot": "Yana lot",
+  "materialLot": "Xomashyo loti",
+  "remainingLabel": "Qoldiq: {value}",
+  "@remainingLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "removeRow": "Qatorni olib tashlash",
+  "kg": "Kg",
+  "stockedMessage": "Omborga tushdi: {qty} dona",
+  "@stockedMessage": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "noWorkersForPosition": "{position} lavozimida faol hodim yo'q. Avval hodim qo'shing",
+  "@noWorkersForPosition": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      }
+    }
+  },
+  "waitingLabel": "Kutayotgan: {qty} dona",
+  "@waitingLabel": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyModels": "Hali model yo'q",
+  "addWorkerRow": "Yana hodim",
+  "worker": "Hodim",
+  "lineAmount": "{qty} × {rate} = {sum}",
+  "@lineAmount": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "sum": {
+        "type": "String"
+      }
+    }
+  },
+  "maxLabel": "Ko'pi bilan: {value}",
+  "@maxLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "done": "Bajarildi",
+  "defect": "Brak",
+  "doneCount": "Bajarilgan",
+  "waiting": "Kutayotgan",
+  "stages": "Bosqichlar",
+  "history": "Yozuvlar tarixi",
+  "stageSkipped": "o'tkazib yuboriladi",
+  "editRecord": "Yozuvni tahrirlash",
+  "noRecordsYet": "Hali yozuv yo'q",
+  "newModel": "Yangi model",
+  "extraServiceOptional": "Qo'shimcha xizmat (ixtiyoriy)",
+  "totalRatePerPiece": "Bir dona uchun jami ish haqi",
+  "camera": "Kamera",
+  "gallery": "Galereya",
+  "chooseFile": "Fayl tanlash",
+  "parts": "Qismlar",
+  "removePart": "«{part}» qismini olib tashlash",
+  "@removePart": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "partName": "Qism nomi",
+  "addPart": "Qism",
+  "stagePrices": "Bosqichlar va narxlar",
+  "priceUzs": "Narx (so'm)",
+  "dtfOptional": "DTF narxi (ixtiyoriy)",
+  "makeInactive": "Nofaol qilish",
+  "makeActive": "Faol qilish",
+  "inactive": "Nofaol",
+  "perPieceRate": "1 dona: {value}",
+  "@perPieceRate": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "newWorker": "Yangi hodim",
+  "dismiss": "Ishdan bo'shatish",
+  "confirmDismiss": "{name} ishdan bo'shatilsinmi? U ro'yxatda \"Bo'shagan\" bo'lib qoladi.",
+  "@confirmDismiss": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hiredAt": "Ishga kirgan sana",
+  "statusActive": "Faol",
+  "statusDismissed": "Bo'shagan",
+  "emptyWorkers": "Hali hodim yo'q",
+  "thisMonth": "Shu oy: {month}",
+  "@thisMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "earned": "Ish haqi",
+  "advance": "Avans",
+  "balance": "Qoldiq",
+  "newMaterial": "Xomashyo qo'shish",
+  "remainingTotal": "Qoldiq / jami",
+  "pricePerKg": "1 kg narxi",
+  "clear": "Tozalash",
+  "withStock": "Qoldig'i bor",
+  "dateRange": "Sana oralig'i",
+  "emptyMaterials": "Hali xomashyo yo'q",
+  "volumeKg": "Hajmi (kg)",
+  "newExpense": "Xarajat qo'shish",
+  "emptyExpenses": "Hali xarajat yo'q",
+  "emptyFinished": "Tayyor mahsulot yo'q",
+  "finishedTotal": "Jami qoldiq",
+  "movements": "Harakatlar",
+  "noMovements": "Harakat yo'q",
+  "addModelRow": "Yana model",
+  "greeting": "Salom, {name}!",
+  "@greeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "materialRemaining": "Xomashyo qoldig'i",
+  "finishedRemaining": "Tayyor mahsulot qoldig'i",
+  "sell": "Sotish",
+  "newSale": "Yangi sotuv",
+  "emptySales": "Hali sotuv yo'q",
+  "cancelSale": "Sotuvni bekor qilish",
+  "confirmCancelSale": "Sotuv bekor qilinsinmi? {qty} zaxiraga qaytadi.",
+  "@confirmCancelSale": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "saleCancelled": "Sotuv bekor qilindi, mahsulot zaxiraga qaytdi",
+  "cancelled": "Bekor qilingan",
+  "myStock": "Zaxiram",
+  "todaySales": "Bugungi sotuv",
+  "soldMessage": "Sotildi",
+  "stepCustomer": "Mijoz",
+  "stepProducts": "Mahsulotlar",
+  "stepTotal": "Jami",
+  "back": "Orqaga",
+  "next": "Keyingi",
+  "searchCustomer": "Mijozni qidirish",
+  "newCustomer": "Yangi mijoz",
+  "emptyCustomers": "Hali mijoz yo'q",
+  "emptyStock": "Zaxirangizda mahsulot yo'q",
+  "priceNotSet": "Narx qo'yilmagan",
+  "count": "Soni",
+  "stockLabel": "Zaxira: {value}",
+  "@stockLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "price": "Narx",
+  "customerName": "Ism",
+  "giveAdvance": "Avans berish",
+  "paySalary": "Oylik berish",
+  "carryOver": "O'tgan oydan",
+  "worked": "Ishladi",
+  "paid": "Berildi",
+  "emptyPayroll": "Bu oyda hodim yo'q",
+  "prevMonth": "Oldingi oy",
+  "nextMonth": "Keyingi oy",
+  "workDone": "Bajarilgan ishlar",
+  "payments": "To'lovlar",
+  "noPayments": "To'lov yo'q",
+  "salary": "Oylik",
+  "amountUzs": "Summa (so'm)",
+  "newUser": "Yangi foydalanuvchi",
+  "block": "Bloklash",
+  "unblock": "Blokdan chiqarish",
+  "blocked": "Bloklangan",
+  "resetPassword": "Parolni tiklash",
+  "roleLabel": "Rol",
+  "emptyUsers": "Foydalanuvchi yo'q",
+  "newPassword": "Yangi parol",
+  "passwordMin8": "Kamida 8 belgi",
+  "user": "Foydalanuvchi",
+  "allUsers": "Hamma foydalanuvchilar",
+  "field": "Maydon",
+  "before": "Oldin",
+  "after": "Keyin",
+  "emptyActivity": "Hali faoliyat yo'q",
+  "edited": "Tahrirlangan",
+  "statsOverview": "Umumiy",
+  "statsWorkers": "Faol hodimlar",
+  "statsFinance": "Moliya",
+  "periodToday": "Bugun",
+  "periodWeek": "Hafta",
+  "periodMonth": "Oy",
+  "periodRange": "Oraliq",
+  "statProduced": "Ishlab chiqarildi",
+  "statSold": "Sotildi",
+  "statMaterialPurchase": "Xomashyo xaridi",
+  "statPayroll": "Ish haqi",
+  "statProfit": "Sodda foyda",
+  "profitNote": "taxminiy, kassa usulida",
+  "dailyProduction": "Kunlik ishlab chiqarish",
+  "byModel": "Model bo'yicha",
+  "defectsByStage": "Brak (bosqich bo'yicha)",
+  "activeWorkers": "faol hodim",
+  "byPosition": "Lavozim bo'yicha",
+  "ranking": "Reyting (ish haqi bo'yicha)",
+  "idleWorkers": "Davr ichida ishi bo'lmagan faol hodimlar",
+  "noIdleWorkers": "Hamma hodimlarda ish bor",
+  "finishedByBranch": "Tayyor mahsulot (filial × model)",
+  "dailySales": "Kunlik sotuv",
+  "byCustomer": "Mijoz bo'yicha",
+  "revenue": "Tushum",
+  "byMonths": "Oylar kesimida",
+  "expensesByName": "Xarajatlar (nomi bo'yicha)",
+  "noDataForPeriod": "Bu davrda ma'lumot yo'q",
+  "day": "kun",
+  "modelDeactivatedInstead": "Model partiyada ishlatilgan — o'chirilmadi, nofaol qilindi",
+  "defectReason": "Izoh (sababi)",
+  "negativeBalanceWarning": "Saqlandi. Diqqat: hodim qoldig'i manfiy — {balance}",
+  "@negativeBalanceWarning": {
+    "placeholders": {
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneLogin": "Telefon raqami (login)",
+  "phoneNumber": "Telefon raqami",
+  "phoneHint": "Masalan: 90 000 00 00",
+  "changePassword": "Parolni o'zgartirish",
+  "oldPassword": "Eski parol",
+  "repeatPassword": "Yangi parolni takrorlang",
+  "passwordsDontMatch": "Parollar mos emas",
+  "passwordChanged": "Parol o'zgartirildi. Boshqa qurilmalarda qayta kirish kerak",
+  "moveProduction": "Upakovkadan kirim",
+  "moveSale": "Sotuv",
+  "moveSaleCancel": "Sotuv bekor qilindi (qaytdi)",
+  "statsNetProfit": "Sof foyda",
+  "statsBatchCosts": "Tannarx",
+  "netProfitNote": "tushum − sotilgan mahsulot tannarxi",
+  "statCostOfGoods": "Sotilgan mahsulot tannarxi",
+  "costLabel": "Tannarx",
+  "profitLabel": "Foyda",
+  "margin": "Marja",
+  "byBranch": "Filial bo'yicha",
+  "dailyProfit": "Kunlik sof foyda",
+  "unitCost": "1 dona tannarxi",
+  "materialUnit": "Mato ulushi",
+  "wagesUnit": "Bo'limlar haqi",
+  "productionUnit": "Ishlab chiqarish",
+  "overheadUnit": "Qo'shimcha xarajat",
+  "perUnitNote": "1 dona uchun",
+  "materialTotal": "Partiyaga ketgan mato",
+  "wagesByStage": "Bo'limlar haqi (bosqich bo'yicha)",
+  "producedShort": "Ishlab chiqarildi",
+  "soldShort": "Sotildi",
+  "inStockShort": "Omborda",
+  "onlyInStock": "Faqat omborda borlari",
+  "noBatchCosts": "Tannarxi hisoblangan partiya yo'q",
+  "setOverhead": "Qo'shimcha xarajat",
+  "overheadField": "1 dona uchun xarajat (svet, suv, ijara...)",
+  "overheadRecalcNote": "Shu partiya mahsulotidan qilingan sotuvlarning foydasi yangi tannarx bo'yicha qayta hisoblanadi.",
+  "overheadSaved": "Qo'shimcha xarajat saqlandi"
+}
