@@ -10,11 +10,11 @@ class DemoBackend implements HttpClientAdapter {
   static const password = 'soxta-parol-1';
 
   static const users = {
-    '900000000': {'id': 1, 'full_name': 'Rustam Aliyev', 'role': 'boss', 'filial_id': null},
-    '900000001': {'id': 2, 'full_name': 'Dilshod Karimov', 'role': 'head_manager', 'filial_id': 1},
-    '900000002': {'id': 3, 'full_name': 'Nodira Yusupova', 'role': 'assistant_manager', 'filial_id': 2},
-    '900000003': {'id': 4, 'full_name': 'Jasur Toshmatov', 'role': 'storekeeper', 'filial_id': 1},
-    '900000004': {'id': 5, 'full_name': 'Malika Rahimova', 'role': 'seller', 'filial_id': null},
+    '110000000': {'id': 1, 'full_name': 'Rustam Aliyev', 'role': 'boss', 'filial_id': null},
+    '110000001': {'id': 2, 'full_name': 'Dilshod Karimov', 'role': 'head_manager', 'filial_id': 1},
+    '110000002': {'id': 3, 'full_name': 'Nodira Yusupova', 'role': 'assistant_manager', 'filial_id': 2},
+    '110000003': {'id': 4, 'full_name': 'Jasur Toshmatov', 'role': 'storekeeper', 'filial_id': 1},
+    '110000004': {'id': 5, 'full_name': 'Malika Rahimova', 'role': 'seller', 'filial_id': null},
   };
 
   final _tokens = <String, Map<String, Object?>>{};
@@ -59,7 +59,7 @@ class DemoBackend implements HttpClientAdapter {
     if (user == null) return (401, _error('UNAUTHORIZED', 'Avtorizatsiya kerak'));
     final isBoss = user['role'] == 'boss';
 
-    if (path == '/me') return (200, {...user, 'phone': '+998 90 000 00 00', 'is_active': true});
+    if (path == '/me') return (200, {...user, 'phone': '+998 11 000 00 00', 'is_active': true});
     if (path == '/filials') {
       return (200, [
         {'id': 1, 'name': '1-filial', 'is_main': true},

@@ -21,7 +21,7 @@ void main() {
 
     testWidgets("noto'g'ri parol — xabar chiqadi", (tester) async {
       await pumpApp(tester);
-      await tester.enterText(find.byType(TextFormField).at(0), '90 000 00 04');
+      await tester.enterText(find.byType(TextFormField).at(0), '11 000 00 04');
       await tester.enterText(find.byType(TextFormField).at(1), 'xato-parol');
       await tester.tap(find.text('Kirish'));
       await settle(tester);
@@ -31,7 +31,7 @@ void main() {
 
   group('Rolga qarab menyu', () {
     testWidgets('sotuvchi faqat Sotuv, Zaxira va Mijozlarni ko\'radi', (tester) async {
-      await pumpApp(tester, login: '90 000 00 04');
+      await pumpApp(tester, login: '11 000 00 04');
       final nav = find.byType(NavigationBar);
       expect(nav, findsOneWidget);
       expect(find.descendant(of: nav, matching: find.text('Sotuv')), findsOneWidget);
@@ -44,7 +44,7 @@ void main() {
     });
 
     testWidgets('boshliq: telefonda 4 ta bo\'lim + "Yana"', (tester) async {
-      await pumpApp(tester, login: '90 000 00 00');
+      await pumpApp(tester, login: '11 000 00 00');
       final nav = find.byType(NavigationBar);
       expect(find.descendant(of: nav, matching: find.text('Statistika')), findsOneWidget);
       expect(find.descendant(of: nav, matching: find.text('Yana')), findsOneWidget);
@@ -55,7 +55,7 @@ void main() {
     });
 
     testWidgets('keng ekranda chapda NavigationRail', (tester) async {
-      await pumpApp(tester, login: '90 000 00 03', size: wideSize);
+      await pumpApp(tester, login: '11 000 00 03', size: wideSize);
       expect(find.byType(NavigationRail), findsOneWidget);
       expect(find.byType(NavigationBar), findsNothing);
     });
@@ -64,7 +64,7 @@ void main() {
   group("Ko'rish rejimi", () {
     testWidgets("bosh manager 2-filialni tanlasa — 'Faqat ko'rish', qo'shish yo'q",
         (tester) async {
-      await pumpApp(tester, login: '90 000 00 01');
+      await pumpApp(tester, login: '11 000 00 01');
       expect(find.text('Yangi partiya'), findsWidgets);
       expect(find.byType(ViewOnlyBanner), findsNothing);
 
@@ -123,7 +123,7 @@ void main() {
   group('Partiya formasi', () {
     testWidgets("kg qoldiqdan oshsa — maydon ostida qoldiq, 'Saqlash' o'chadi",
         (tester) async {
-      await pumpApp(tester, login: '90 000 00 02');
+      await pumpApp(tester, login: '11 000 00 02');
       await tester.tap(find.byType(FloatingActionButton));
       await settle(tester);
 

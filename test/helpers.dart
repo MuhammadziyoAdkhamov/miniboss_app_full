@@ -20,7 +20,7 @@ Future<void> settle(WidgetTester tester, {int seconds = 2}) async {
 }
 
 /// Ilovani soxta backend bilan ochadi. [login] — telefon raqami
-/// (masalan, `90 000 00 00`); berilsa shu raqam bilan kiradi.
+/// (masalan, `11 000 00 00`); berilsa shu raqam bilan kiradi.
 Future<void> pumpApp(
   WidgetTester tester, {
   String? login,

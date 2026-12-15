@@ -11,11 +11,11 @@ class FakeBackend implements HttpClientAdapter {
 
   /// Telefonning oxirgi 9 raqami → foydalanuvchi.
   static const users = {
-    '900000000': {'id': 1, 'full_name': 'Boshliq', 'role': 'boss', 'filial_id': null},
-    '900000001': {'id': 2, 'full_name': 'Bosh manager', 'role': 'head_manager', 'filial_id': 1},
-    '900000002': {'id': 3, 'full_name': 'Yordamchi', 'role': 'assistant_manager', 'filial_id': 2},
-    '900000003': {'id': 4, 'full_name': 'Omborchi', 'role': 'storekeeper', 'filial_id': 1},
-    '900000004': {'id': 5, 'full_name': 'Sotuvchi', 'role': 'seller', 'filial_id': null},
+    '110000000': {'id': 1, 'full_name': 'Boshliq', 'role': 'boss', 'filial_id': null},
+    '110000001': {'id': 2, 'full_name': 'Bosh manager', 'role': 'head_manager', 'filial_id': 1},
+    '110000002': {'id': 3, 'full_name': 'Yordamchi', 'role': 'assistant_manager', 'filial_id': 2},
+    '110000003': {'id': 4, 'full_name': 'Omborchi', 'role': 'storekeeper', 'filial_id': 1},
+    '110000004': {'id': 5, 'full_name': 'Sotuvchi', 'role': 'seller', 'filial_id': null},
   };
 
   final _tokens = <String, Map<String, Object?>>{};
