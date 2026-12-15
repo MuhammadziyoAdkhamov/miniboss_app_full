@@ -888,7 +888,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get phoneNumber => 'Telefon raqami';
 
   @override
-  String get phoneHint => 'Masalan: 90 000 00 00';
+  String get phoneHint => 'Masalan: 90 123 45 67';
 
   @override
   String get changePassword => 'Parolni o\'zgartirish';

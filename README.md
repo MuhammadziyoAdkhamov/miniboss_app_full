@@ -16,7 +16,7 @@ flutter build apk --release --dart-define=API_URL=...
 flutter build web --release --dart-define=API_URL=...
 ```
 
-Kirish: telefon raqami (`90 000 00 00`, `+998 90 000 00 00` — farqi yo'q)
+Kirish: telefon raqami (`90 123 45 67`, `+998 90 123 45 67` — farqi yo'q)
 va parol. Web'da URL'lar `#` siz — serverda barcha yo'llarni `index.html`
 ga qaytarish sozlanishi kerak. Davom ettirish uchun: `HANDOFF.md`.
 

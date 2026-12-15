@@ -75,7 +75,7 @@ class AuthController extends Notifier<AuthState> {
 
   /// Telefon raqami va parol bilan kirish. Xato bo'lsa [ApiFailure]
   /// tashlanadi (UI ko'rsatadi). Raqam har qanday ko'rinishda bo'lishi
-  /// mumkin: `90 000 00 00`, `+998 90 000 00 00`.
+  /// mumkin: `90 123 45 67`, `+998 90 123 45 67`.
   Future<void> login(String phone, String password) async {
     final api = ref.read(apiClientProvider);
     // Login so'roviga eski token qo'shilmasin.

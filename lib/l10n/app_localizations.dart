@@ -1771,7 +1771,7 @@ abstract class AppLocalizations {
   /// No description provided for @phoneHint.
   ///
   /// In uz, this message translates to:
-  /// **'Masalan: 90 000 00 00'**
+  /// **'Masalan: 90 123 45 67'**
   String get phoneHint;
 
   /// No description provided for @changePassword.
