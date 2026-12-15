@@ -6,9 +6,9 @@ import 'helpers.dart';
 void main() {
   for (final (who, phone) in [
     ('kirish', null),
-    ('bosh manager', '90 000 00 01'),
-    ('omborchi', '90 000 00 03'),
-    ('sotuvchi', '90 000 00 04'),
+    ('bosh manager', '11 000 00 01'),
+    ('omborchi', '11 000 00 03'),
+    ('sotuvchi', '11 000 00 04'),
   ]) {
     testWidgets('$who: tugmalar 48 px va nomli, kontrast yetarli', (tester) async {
       final handle = tester.ensureSemantics();
