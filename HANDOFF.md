@@ -11,8 +11,8 @@ bering.
 - **Haqiqiy backendga ulangan**: `https://189-74-101-44.sslip.io/api/v1`
   (Swagger: `/docs`, sxema: `/api/v1/openapi.json`). Boshqa server uchun:
   `flutter run --dart-define=API_URL=https://.../api/v1`.
-- Kirish: telefon raqami + parol. Sinov foydalanuvchilari alohida faylda
-  (`Tikuv sexi - foydalanuvchilar.txt`) — parollarni repoga yozmang.
+- Kirish: telefon raqami + parol. Parollar alohida, xavfsiz joyda
+  saqlanadi — ularni repoga yozmang.
 - `flutter test` — 30/30 o'tadi; `flutter build web` va
   `flutter build apk --release` — muvaffaqiyatli.
 - GitHub: `MuhammadziyoAdkhamov/miniboss_app_full`, ish
@@ -52,12 +52,11 @@ bering.
 
 ## Hali qilinmagan / tekshirilmagan
 
-1. **Xavfsizlik — repo ochiq (public)**. Birinchi commitdagi
-   `test/fake_backend.dart` da haqiqiy sinov paroli (`12345678`) va
-   serverdagi akkauntlarga mos telefon raqamlari bor — git tarixida
-   qoladi. Ishga tushirishdan oldin serverdagi barcha parollarni
-   almashtiring va/yoki repozitoriyni yopiq (private) qiling. Hozirgi kodda
-   soxta parol `soxta-parol-1`.
+1. **Xavfsizlik — repo ochiq (public)**. Git tarixidagi eski commitlarda
+   sinov akkauntlarining login ma'lumotlari bor. Ishga tushirishdan oldin
+   serverdagi barcha parollarni almashtiring va/yoki repozitoriyni yopiq
+   (private) qiling. Parollar alohida, xavfsiz joyda saqlanadi; testlar
+   faqat soxta ma'lumot ishlatadi.
 2. **Release imzosi**: APK hozircha debug kaliti bilan imzolanadi
    (`android/app/build.gradle.kts`). To'g'ridan APK tarqatish uchun
    ishlaydi, lekin Google Play uchun o'z keystore kerak — uni yaratib,
