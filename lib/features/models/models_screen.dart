@@ -150,7 +150,7 @@ class _ModelTile extends StatelessWidget {
         : null;
     final rate = Text(
       l10n.perPieceRate(Fmt.uzs(model.totalRate)),
-      style: TextStyle(fontSize: 15, color: scheme.onSurfaceVariant),
+      style: TextStyle(fontSize: 16, color: scheme.onSurfaceVariant),
     );
     if (grid) {
       return Card(

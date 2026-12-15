@@ -690,7 +690,7 @@ class _BatchCostTile extends StatelessWidget {
             '${l10n.producedShort}: ${Fmt.integer(c.producedQty)} · '
             '${l10n.soldShort}: ${Fmt.integer(c.soldQty)} · '
             '${l10n.inStockShort}: ${Fmt.integer(c.availableQty)}',
-            style: const TextStyle(fontSize: 15),
+            style: const TextStyle(fontSize: 16),
           ),
         ),
         trailing: Column(
@@ -698,7 +698,7 @@ class _BatchCostTile extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Text(Fmt.uzs(c.unitCost), style: AppTheme.number(context, size: 17)),
-            Text(l10n.perUnitNote, style: const TextStyle(fontSize: 13)),
+            Text(l10n.perUnitNote, style: const TextStyle(fontSize: 16)),
           ],
         ),
       ),
@@ -749,7 +749,7 @@ class _NamedTable extends StatelessWidget {
                       Fmt.uzs(r.amount),
                       style: hideQty
                           ? AppTheme.number(context, size: 16)
-                          : const TextStyle(fontSize: 14),
+                          : const TextStyle(fontSize: 16),
                     ),
                 ],
               ),

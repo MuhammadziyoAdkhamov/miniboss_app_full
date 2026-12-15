@@ -69,7 +69,7 @@ class AppShell extends ConsumerWidget {
                             selectedIcon: Icon(item.selectedIcon),
                             label: Text(
                               l10n.section(item.section, role: role),
-                              style: const TextStyle(fontSize: 15),
+                              style: const TextStyle(fontSize: 16),
                             ),
                           ),
                       ],
@@ -207,7 +207,7 @@ class _RailHeader extends StatelessWidget {
                     ),
                     Text(
                       'Tikuv sexi',
-                      style: TextStyle(fontSize: 13, color: AppColors.ink2),
+                      style: TextStyle(fontSize: 16, color: AppColors.ink2),
                     ),
                   ],
                 ),

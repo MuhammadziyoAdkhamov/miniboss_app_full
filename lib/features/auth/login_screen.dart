@@ -86,7 +86,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               padding: const EdgeInsets.only(left: 4),
               child: Text(
                 l10n.phoneHint,
-                style: const TextStyle(fontSize: 14, color: AppColors.ink2),
+                style: const TextStyle(fontSize: 16, color: AppColors.ink2),
               ),
             ),
             const SizedBox(height: 14),
@@ -126,7 +126,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           _error!,
                           style: const TextStyle(
                             color: AppColors.danger,
-                            fontSize: 15,
+                            fontSize: 16,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -146,7 +146,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             Text(
               l10n.loginHelp,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 14, color: AppColors.ink2, height: 1.35),
+              style: const TextStyle(fontSize: 16, color: AppColors.ink2, height: 1.35),
             ),
           ],
         ),

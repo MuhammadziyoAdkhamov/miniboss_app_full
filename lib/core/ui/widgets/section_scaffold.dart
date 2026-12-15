@@ -162,7 +162,7 @@ class _Notice extends StatelessWidget {
             Expanded(
               child: Text(
                 text,
-                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: fg),
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: fg),
               ),
             ),
           ],
@@ -249,12 +249,13 @@ class BranchPicker extends ConsumerWidget {
         label: '${l10n.branch}: ${label(selected)}',
         excludeSemantics: true,
         child: Container(
-          height: 40,
+          // Barmoq uchun kamida 48 px.
+          height: 48,
           margin: const EdgeInsets.symmetric(horizontal: 4),
-          padding: const EdgeInsets.only(left: 12, right: 8),
+          padding: const EdgeInsets.only(left: 14, right: 10),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(24),
             border: Border.all(color: AppColors.border),
           ),
           child: Row(
@@ -264,7 +265,7 @@ class BranchPicker extends ConsumerWidget {
               const SizedBox(width: 6),
               Text(
                 label(selected),
-                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.ink),
+                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.ink),
               ),
               const Icon(Icons.expand_more_rounded, size: 22, color: AppColors.ink2),
             ],

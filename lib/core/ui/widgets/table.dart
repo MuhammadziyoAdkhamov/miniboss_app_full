@@ -26,7 +26,7 @@ class TableHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const style = TextStyle(
-      fontSize: 14,
+      fontSize: 16,
       fontWeight: FontWeight.w600,
       letterSpacing: 0.2,
       color: AppColors.ink2,

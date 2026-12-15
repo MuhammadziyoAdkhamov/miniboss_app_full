@@ -122,7 +122,7 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
               children: [
                 Text(Fmt.money(e.amount, e.currency), style: AppTheme.number(context, size: 17)),
                 if (e.currency == Currency.usd)
-                  Text('≈ ${Fmt.uzs(e.amountUzs)}', style: const TextStyle(fontSize: 14)),
+                  Text('≈ ${Fmt.uzs(e.amountUzs)}', style: const TextStyle(fontSize: 16)),
               ],
             ),
           ),

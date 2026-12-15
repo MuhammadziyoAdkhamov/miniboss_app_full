@@ -722,7 +722,7 @@ class _OverheadFormState extends ConsumerState<OverheadForm> with FormSubmitMixi
           serverError: serverError('overhead_uzs'),
           onChanged: (_) => clearServerError('overhead_uzs'),
         ),
-        Text(l10n.overheadRecalcNote, style: const TextStyle(fontSize: 15)),
+        Text(l10n.overheadRecalcNote, style: const TextStyle(fontSize: 16)),
       ],
     );
   }

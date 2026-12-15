@@ -469,7 +469,7 @@ class _StepHeader extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 15,
+                        fontSize: 16,
                         fontWeight: i == current ? FontWeight.w700 : FontWeight.w500,
                         color: i <= current ? AppColors.ink : AppColors.ink2,
                       ),

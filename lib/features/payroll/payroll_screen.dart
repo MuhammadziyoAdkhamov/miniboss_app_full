@@ -187,14 +187,14 @@ class _PayrollScreenState extends ConsumerState<PayrollScreen> {
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Text(r.fullName, style: Theme.of(context).textTheme.titleMedium),
-                                        Text(l10n.position(r.position), style: const TextStyle(fontSize: 15)),
+                                        Text(l10n.position(r.position), style: const TextStyle(fontSize: 16)),
                                       ],
                                     ),
                                   ),
                                   Column(
                                     crossAxisAlignment: CrossAxisAlignment.end,
                                     children: [
-                                      Text(l10n.balance, style: const TextStyle(fontSize: 13)),
+                                      Text(l10n.balance, style: const TextStyle(fontSize: 16)),
                                       Text(Fmt.uzs(r.balance), style: AppTheme.number(context, color: balanceColor)),
                                     ],
                                   ),
@@ -238,10 +238,10 @@ class _Mini extends StatelessWidget {
     return Text.rich(
       TextSpan(
         children: [
-          TextSpan(text: '$label: ', style: const TextStyle(fontSize: 14)),
+          TextSpan(text: '$label: ', style: const TextStyle(fontSize: 16)),
           TextSpan(
             text: Fmt.integer(value),
-            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
           ),
         ],
       ),

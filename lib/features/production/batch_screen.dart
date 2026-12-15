@@ -166,7 +166,7 @@ class _Header extends StatelessWidget {
                           ),
                           Text(
                             Fmt.date(batch.createdAt),
-                            style: const TextStyle(fontSize: 15),
+                            style: const TextStyle(fontSize: 16),
                           ),
                         ],
                       ),
@@ -177,7 +177,7 @@ class _Header extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(Fmt.integer(batch.cutQty), style: AppTheme.number(context, size: 24)),
-                    Text(l10n.cutQtyShort, style: const TextStyle(fontSize: 14)),
+                    Text(l10n.cutQtyShort, style: const TextStyle(fontSize: 16)),
                   ],
                 ),
               ],
@@ -197,7 +197,7 @@ class _Header extends StatelessWidget {
               ),
             if (batch.note != null) ...[
               const SizedBox(height: 8),
-              Text(batch.note!, style: const TextStyle(fontSize: 15)),
+              Text(batch.note!, style: const TextStyle(fontSize: 16)),
             ],
           ],
         ),
@@ -262,7 +262,7 @@ class BatchCostCard extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(l10n.unitCost, style: const TextStyle(fontSize: 15)),
+                    Text(l10n.unitCost, style: const TextStyle(fontSize: 16)),
                     Text(
                       Fmt.uzs(cost.unitCost),
                       style: AppTheme.number(context, size: 26, color: scheme.primary),
@@ -279,7 +279,7 @@ class BatchCostCard extends StatelessWidget {
               ],
             ),
             const Divider(height: 24),
-            Text(l10n.perUnitNote, style: TextStyle(fontSize: 14, color: scheme.outline)),
+            Text(l10n.perUnitNote, style: TextStyle(fontSize: 16, color: scheme.outline)),
             line(l10n.materialUnit, cost.materialUnit),
             line(l10n.wagesUnit, cost.wagesUnit),
             line(l10n.productionUnit, cost.productionUnit, bold: true),
@@ -298,7 +298,7 @@ class BatchCostCard extends StatelessWidget {
                       Expanded(
                         child: Text(
                           '${l10n.stage(s.stage)} · ${Fmt.pcs(s.qty)}',
-                          style: const TextStyle(fontSize: 15),
+                          style: const TextStyle(fontSize: 16),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -307,7 +307,7 @@ class BatchCostCard extends StatelessWidget {
                         child: Text(
                           '${Fmt.uzs(s.amount)} (${Fmt.integer(s.unit)} / ${l10n.pcsUnit})',
                           textAlign: TextAlign.end,
-                          style: const TextStyle(fontSize: 15),
+                          style: const TextStyle(fontSize: 16),
                         ),
                       ),
                     ],
@@ -463,7 +463,7 @@ class _Number extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label, style: const TextStyle(fontSize: 14)),
+            Text(label, style: const TextStyle(fontSize: 16)),
             Text(
               Fmt.integer(value),
               style: AppTheme.number(context, color: value == 0 ? null : color, size: 20),

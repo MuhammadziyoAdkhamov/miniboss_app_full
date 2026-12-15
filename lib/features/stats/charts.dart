@@ -26,7 +26,7 @@ const chartColors = [
 ];
 
 TextStyle _axisStyle(BuildContext context) => TextStyle(
-      fontSize: 12,
+      fontSize: 16,
       color: Theme.of(context).colorScheme.onSurfaceVariant,
     );
 
@@ -276,7 +276,7 @@ class GroupedBarChart extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 6),
-                  Text(seriesNames[s], style: const TextStyle(fontSize: 14)),
+                  Text(seriesNames[s], style: const TextStyle(fontSize: 16)),
                 ],
               ),
           ],

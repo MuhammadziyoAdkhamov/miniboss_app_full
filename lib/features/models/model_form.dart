@@ -368,12 +368,12 @@ class _ModelFormState extends ConsumerState<ModelForm> with FormSubmitMixin {
                                   extraService: _extraValue,
                                   dtf: r.stage == Stage.bichuv ? _dtfValue : 0,
                                 ),
-                                style: TextStyle(fontSize: 14, color: scheme.onSurfaceVariant),
+                                style: TextStyle(fontSize: 16, color: scheme.onSurfaceVariant),
                               )
                             else
                               Text(
                                 l10n.stageSkipped,
-                                style: TextStyle(fontSize: 14, color: scheme.outline),
+                                style: TextStyle(fontSize: 16, color: scheme.outline),
                               ),
                           ],
                         ),

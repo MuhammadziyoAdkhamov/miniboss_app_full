@@ -109,7 +109,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
         padding: const EdgeInsets.all(8),
         child: Text(
           text,
-          style: TextStyle(fontSize: 15, fontWeight: bold ? FontWeight.w700 : null),
+          style: TextStyle(fontSize: 16, fontWeight: bold ? FontWeight.w700 : null),
         ),
       );
 

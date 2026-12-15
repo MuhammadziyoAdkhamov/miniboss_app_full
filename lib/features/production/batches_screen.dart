@@ -162,7 +162,9 @@ class _BatchTile extends ConsumerWidget {
           NumCell(Fmt.integer(batch.cutQty)),
           Padding(
             padding: const EdgeInsetsDirectional.only(start: 16),
-            child: StageStrip(stages: stages),
+            child: detail.hasValue
+                ? BatchProgress(stages: stages, cutQty: batch.cutQty)
+                : const LinearProgressIndicator(minHeight: 8),
           ),
         ],
       );
@@ -198,7 +200,7 @@ class _BatchTile extends ConsumerWidget {
                         const SizedBox(height: 2),
                         Text(
                           '${batch.code} · ${Fmt.date(batch.createdAt)}',
-                          style: const TextStyle(fontSize: 15, color: AppColors.ink2),
+                          style: const TextStyle(fontSize: 16, color: AppColors.ink2),
                         ),
                       ],
                     ),
@@ -207,7 +209,7 @@ class _BatchTile extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Text(Fmt.integer(batch.cutQty), style: AppTheme.number(context, size: 20)),
-                      Text(l10n.cutQtyShort, style: const TextStyle(fontSize: 14, color: AppColors.ink2)),
+                      Text(l10n.cutQtyShort, style: const TextStyle(fontSize: 16, color: AppColors.ink2)),
                     ],
                   ),
                   const SizedBox(width: 2),

@@ -120,10 +120,10 @@ abstract final class AppTheme {
       titleSmall: tune(t.titleSmall, 16, FontWeight.w600, spacing: -0.1),
       bodyLarge: tune(t.bodyLarge, 17, FontWeight.w400, spacing: -0.2),
       bodyMedium: tune(t.bodyMedium, 16, FontWeight.w400, spacing: -0.1),
-      bodySmall: tune(t.bodySmall, 14, FontWeight.w400, color: AppColors.ink2),
+      bodySmall: tune(t.bodySmall, 16, FontWeight.w400, color: AppColors.ink2),
       labelLarge: tune(t.labelLarge, 16, FontWeight.w600, spacing: -0.1),
-      labelMedium: tune(t.labelMedium, 14, FontWeight.w600),
-      labelSmall: tune(t.labelSmall, 12.5, FontWeight.w600),
+      labelMedium: tune(t.labelMedium, 16, FontWeight.w600),
+      labelSmall: tune(t.labelSmall, 16, FontWeight.w600),
     );
     TextStyle style(double size, {FontWeight w = FontWeight.w400, Color? color, double spacing = -0.1}) =>
         TextStyle(
@@ -207,7 +207,7 @@ abstract final class AppTheme {
         contentPadding: const EdgeInsets.symmetric(horizontal: 16),
         iconColor: AppColors.ink2,
         titleTextStyle: style(17, w: FontWeight.w500, color: AppColors.ink, spacing: -0.2),
-        subtitleTextStyle: style(15, color: AppColors.ink2),
+        subtitleTextStyle: style(16, color: AppColors.ink2),
         leadingAndTrailingTextStyle: style(16, w: FontWeight.w600, color: AppColors.ink),
         selectedColor: AppColors.primary,
         selectedTileColor: AppColors.primarySoft,
@@ -240,8 +240,8 @@ abstract final class AppTheme {
           ),
         ),
         hintStyle: style(16, color: AppColors.ink3),
-        helperStyle: style(14, color: AppColors.ink2),
-        errorStyle: style(14, w: FontWeight.w500, color: AppColors.danger),
+        helperStyle: style(16, color: AppColors.ink2),
+        errorStyle: style(16, w: FontWeight.w500, color: AppColors.danger),
         prefixIconColor: AppColors.ink2,
         suffixIconColor: AppColors.ink2,
         errorMaxLines: 3,
@@ -312,7 +312,7 @@ abstract final class AppTheme {
           if (s.contains(WidgetState.disabled)) return AppColors.fill;
           return Colors.white;
         }),
-        labelStyle: style(15, w: FontWeight.w600).copyWith(
+        labelStyle: style(16, w: FontWeight.w600).copyWith(
           color: WidgetStateColor.resolveWith(
             (s) => s.contains(WidgetState.selected) ? Colors.white : AppColors.ink,
           ),
@@ -328,7 +328,7 @@ abstract final class AppTheme {
           minimumSize: const WidgetStatePropertyAll(Size(64, 44)),
           backgroundColor: states(Colors.white, AppColors.fill),
           foregroundColor: states(AppColors.ink, AppColors.ink2),
-          textStyle: WidgetStatePropertyAll(style(15, w: FontWeight.w600)),
+          textStyle: WidgetStatePropertyAll(style(16, w: FontWeight.w600)),
           side: const WidgetStatePropertyAll(BorderSide(color: AppColors.fill, width: 3)),
           shape: WidgetStatePropertyAll(
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -367,7 +367,7 @@ abstract final class AppTheme {
         ),
         labelTextStyle: WidgetStateProperty.resolveWith(
           (s) => style(
-            12.5,
+            16,
             w: s.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w500,
             color: s.contains(WidgetState.selected) ? AppColors.primary : AppColors.ink2,
             spacing: 0,
@@ -380,8 +380,8 @@ abstract final class AppTheme {
         indicatorShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         selectedIconTheme: const IconThemeData(color: AppColors.primary, size: 26),
         unselectedIconTheme: const IconThemeData(color: AppColors.ink2, size: 24),
-        selectedLabelTextStyle: style(15, w: FontWeight.w700, color: AppColors.primary),
-        unselectedLabelTextStyle: style(15, w: FontWeight.w500, color: AppColors.ink),
+        selectedLabelTextStyle: style(16, w: FontWeight.w700, color: AppColors.primary),
+        unselectedLabelTextStyle: style(16, w: FontWeight.w500, color: AppColors.ink),
       ),
       tabBarTheme: TabBarThemeData(
         labelColor: AppColors.ink,
@@ -455,10 +455,10 @@ abstract final class AppTheme {
         headerForegroundColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         dayStyle: style(16),
-        weekdayStyle: style(14, w: FontWeight.w600, color: AppColors.ink2),
+        weekdayStyle: style(16, w: FontWeight.w600, color: AppColors.ink2),
         yearStyle: style(16),
         headerHeadlineStyle: style(26, w: FontWeight.w700, color: Colors.white),
-        headerHelpStyle: style(15, w: FontWeight.w600, color: Colors.white),
+        headerHelpStyle: style(16, w: FontWeight.w600, color: Colors.white),
         rangePickerBackgroundColor: Colors.white,
         rangePickerSurfaceTintColor: Colors.transparent,
         rangePickerHeaderBackgroundColor: AppColors.navy,
@@ -466,15 +466,15 @@ abstract final class AppTheme {
         rangeSelectionBackgroundColor: AppColors.primarySoft,
       ),
       tooltipTheme: TooltipThemeData(
-        textStyle: style(14, color: Colors.white),
+        textStyle: style(16, color: Colors.white),
         decoration: BoxDecoration(
           color: const Color(0xFF1B2333),
           borderRadius: BorderRadius.circular(10),
         ),
       ),
       dataTableTheme: DataTableThemeData(
-        headingTextStyle: style(15, w: FontWeight.w700, color: AppColors.ink),
-        dataTextStyle: style(15, color: AppColors.ink),
+        headingTextStyle: style(16, w: FontWeight.w700, color: AppColors.ink),
+        dataTextStyle: style(16, color: AppColors.ink),
         dividerThickness: 1,
       ),
       badgeTheme: const BadgeThemeData(backgroundColor: AppColors.danger),

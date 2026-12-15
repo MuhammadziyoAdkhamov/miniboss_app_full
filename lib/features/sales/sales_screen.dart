@@ -156,7 +156,7 @@ class SaleTile extends StatelessWidget {
                 color: s.isCancelled ? scheme.outline : null,
               ),
             ),
-            Text(Fmt.pcs(s.totalQty), style: const TextStyle(fontSize: 14)),
+            Text(Fmt.pcs(s.totalQty), style: const TextStyle(fontSize: 16)),
           ],
         ),
       ),

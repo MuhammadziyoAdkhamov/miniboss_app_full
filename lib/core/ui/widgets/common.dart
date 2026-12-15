@@ -132,7 +132,7 @@ class StatCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final labelText = Text(
       label,
-      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: AppColors.ink2),
+      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500, color: AppColors.ink2),
     );
     Widget valueText(double size) => FittedBox(
           fit: BoxFit.scaleDown,
@@ -141,7 +141,7 @@ class StatCard extends StatelessWidget {
         );
     final noteText = note == null
         ? null
-        : Text(note!, style: const TextStyle(fontSize: 14, color: AppColors.ink2));
+        : Text(note!, style: const TextStyle(fontSize: 16, color: AppColors.ink2));
     final chevron = onTap == null
         ? null
         : Icon(Icons.chevron_right_rounded, color: scheme.outline, size: 26);
@@ -270,7 +270,7 @@ class _MetricCell extends StatelessWidget {
               m.label,
               textAlign: TextAlign.center,
               maxLines: 2,
-              style: const TextStyle(fontSize: 14, color: AppColors.ink2, height: 1.2),
+              style: const TextStyle(fontSize: 16, color: AppColors.ink2, height: 1.2),
             ),
           ],
         ),
@@ -352,7 +352,7 @@ class HeroCard extends StatelessWidget {
                   ),
                   if (note != null) ...[
                     const SizedBox(height: 2),
-                    Text(note!, style: const TextStyle(fontSize: 14, color: muted)),
+                    Text(note!, style: const TextStyle(fontSize: 16, color: muted)),
                   ],
                   if (rows.isNotEmpty) ...[
                     const SizedBox(height: 14),
@@ -364,7 +364,7 @@ class HeroCard extends StatelessWidget {
                         child: Row(
                           children: [
                             Expanded(
-                              child: Text(k, style: const TextStyle(fontSize: 15, color: muted)),
+                              child: Text(k, style: const TextStyle(fontSize: 16, color: muted)),
                             ),
                             Text(
                               v,
@@ -475,7 +475,7 @@ class StatusBadge extends StatelessWidget {
               text,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 14, color: color, fontWeight: FontWeight.w700),
+              style: TextStyle(fontSize: 16, color: color, fontWeight: FontWeight.w700),
             ),
           ),
         ],
