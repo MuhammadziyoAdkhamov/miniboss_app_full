@@ -13,20 +13,63 @@ bering.
   `flutter run --dart-define=API_URL=https://.../api/v1`.
 - Kirish: telefon raqami + parol. Sinov foydalanuvchilari alohida faylda
   (`Tikuv sexi - foydalanuvchilar.txt`) — parollarni repoga yozmang.
-- Mock server va `zz_probe.dart` o'chirildi.
-- `flutter test` — 24/24 o'tadi; `flutter build web` — muvaffaqiyatli.
-  (Bo'sh ro'yxat past ekranda overflow berardi — `paged_list.dart` da
-  tuzatildi.)
+- `flutter test` — 30/30 o'tadi; `flutter build web` va
+  `flutter build apk --release` — muvaffaqiyatli.
+- GitHub: `MuhammadziyoAdkhamov/miniboss_app_full`, ish
+  `ios-dizayn-va-tuzatishlar` branchida (`main` ga PR orqali).
+
+### Dizayn (iOS uslubi)
+
+- `lib/core/ui/theme.dart` — `AppColors` (ranglar, WCAG AA kontrast) va
+  butun ilova temasi: Inter shrifti (`assets/fonts`, OFL), iOS sahifa
+  o'tishlari, prujinali aylantirish, kartalar, maydonlar, menyu.
+  Yangi ekranda rang/shriftni qo'lda yozmang — `AppColors` va temadan oling.
+- `lib/core/ui/widgets/common.dart` — `StatCard` (telefonda qator,
+  planshetda plitka), `MetricStrip`, `HeroCard`, `IconBadge`, `BrandMark`.
+- Telefondagi asosiy ekranlarda katta sarlavha (`SectionScaffold`),
+  pastki menyuda qisqa nomlar (`l10n.tabLabel`).
+- Formalar telefonda menyu ustidan butun ekranda, "Saqlash" pastda.
+- Ro'yxat qatorini **bosish ham** amallarni ochadi (bosib turish ham
+  ishlaydi) — app ishlatmagan foydalanuvchilar uchun.
+- Ekran rasmlari: `flutter test tool/screenshots/shots_test.dart
+  --dart-define=SHOTS_DIR=<papka>` — demo ma'lumot bilan 33 ta ekran/forma
+  PNG ga (haqiqiy shrift va soyalar). Dizaynni o'zgartirgach shu bilan
+  tekshiring; overflow bo'lsa test yiqiladi.
+- Ilova belgisi barcha platformalarda (`android/.../mipmap-*`,
+  `ios/.../AppIcon.appiconset`, `web/icons`).
+
+### Topshirishdan oldin tuzatilgan xatolar
+
+- Android: release APK da `INTERNET` ruxsati yo'q edi — serverga
+  ulanmasdi. Ilova nomi `MINIBOSS`, `applicationId` = `uz.miniboss.tikuvsex`.
+- iOS: kamera/galereya ruxsat matnlari yo'q edi — rasm tanlashda yopilardi.
+- Parol maydonida klaviatura birinchi harfni katta qilardi.
+- Raqam maydonida kursor oxiriga sakrardi (`GroupedNumberFormatter`).
+- `StatusBadge` tor ekranda chetga chiqardi; `PagedListView` sahifadan
+  chiqilganda "Null check" xatosi.
+- Partiya sahifasida ruxsat tanlangan filial emas, partiya filiali
+  bo'yicha (boshliq "Hammasi" da yoza olmay qolardi).
 
 ## Hali qilinmagan / tekshirilmagan
 
-1. **CORS**: server `http://localhost:*` origin'ini rad etadi
+1. **Xavfsizlik — repo ochiq (public)**. Birinchi commitdagi
+   `test/fake_backend.dart` da haqiqiy sinov paroli (`12345678`) va
+   serverdagi akkauntlarga mos telefon raqamlari bor — git tarixida
+   qoladi. Ishga tushirishdan oldin serverdagi barcha parollarni
+   almashtiring va/yoki repozitoriyni yopiq (private) qiling. Hozirgi kodda
+   soxta parol `soxta-parol-1`.
+2. **Release imzosi**: APK hozircha debug kaliti bilan imzolanadi
+   (`android/app/build.gradle.kts`). To'g'ridan APK tarqatish uchun
+   ishlaydi, lekin Google Play uchun o'z keystore kerak — uni yaratib,
+   maxfiy joyda saqlang (repoga qo'ymang). Keystore almashsa, o'rnatilgan
+   ilova yangilanmaydi (o'chirib qayta o'rnatish kerak).
+3. **CORS**: server `http://localhost:*` origin'ini rad etadi
    ("Disallowed CORS origin"). Web versiya ishlashi uchun backendda
    ruxsat etilgan origin'lar ro'yxatiga dev manzil (masalan
    `http://localhost:8080`) va web joylanadigan domen qo'shilishi kerak.
    Header va metodlar allaqachon to'g'ri (`Idempotency-Key` ham bor).
    Android/iOS/desktop ga bu taalluqli emas.
-2. Statistika (2026-12-15 da boshliq bilan jonli tekshirildi). OpenAPI
+4. Statistika (2026-12-15 da boshliq bilan jonli tekshirildi). OpenAPI
    sxemasida javoblar tiplanmagan (`{}`), shuning uchun faqat jonli javob
    bilan solishtirish mumkin.
    - **Mos keladi**: `overview.totals`, `production.by_stage` /
@@ -36,7 +79,7 @@ bering.
      `by_day`; `stock.finished`; `sales.by_model` / `by_client` /
      `by_day`; `finance.by_filial_month` / `expenses_by_name`. Partiya va
      sotuv kiritilgach qayta tekshiring.
-3. Tannarx va sof foyda (boshliq) qo'shildi:
+5. Tannarx va sof foyda (boshliq) qo'shildi:
    - Partiya sahifasi: `cost` (`CostOut`, sxema tiplangan) kartasi va
      "Qo'shimcha xarajat" formasi (`PUT /batches/{id}/overhead`).
    - Statistika: "Sof foyda" (`/stats/profit`) va "Tannarx"

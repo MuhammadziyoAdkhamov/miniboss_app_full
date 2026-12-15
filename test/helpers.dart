@@ -45,7 +45,7 @@ Future<void> pumpApp(
   if (login == null) return;
 
   await tester.enterText(find.byType(TextFormField).at(0), login);
-  await tester.enterText(find.byType(TextFormField).at(1), '12345678');
+  await tester.enterText(find.byType(TextFormField).at(1), FakeBackend.password);
   await tester.tap(find.text('Kirish'));
   await settle(tester, seconds: 3);
 }

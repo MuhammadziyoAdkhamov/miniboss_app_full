@@ -6,7 +6,8 @@ import 'package:dio/dio.dart';
 /// Widget testlar uchun soxta backend — javoblar haqiqiy API shaklida
 /// (`/api/v1`). Tarmoqqa chiqmaydi.
 class FakeBackend implements HttpClientAdapter {
-  static const password = '12345678';
+  // Haqiqiy serverdagi parol bilan bir xil bo'lmasin (repo ochiq).
+  static const password = 'soxta-parol-1';
 
   /// Telefonning oxirgi 9 raqami → foydalanuvchi.
   static const users = {

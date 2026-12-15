@@ -6,7 +6,8 @@ import 'package:dio/dio.dart';
 /// Ekran rasmlari uchun demo backend: haqiqiy API shaklida (OpenAPI
 /// sxemalari bo'yicha) to'liq namunaviy ma'lumot. Tarmoqqa chiqmaydi.
 class DemoBackend implements HttpClientAdapter {
-  static const password = '12345678';
+  // Haqiqiy serverdagi parol bilan bir xil bo'lmasin (repo ochiq).
+  static const password = 'soxta-parol-1';
 
   static const users = {
     '900000000': {'id': 1, 'full_name': 'Rustam Aliyev', 'role': 'boss', 'filial_id': null},
