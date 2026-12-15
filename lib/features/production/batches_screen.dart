@@ -71,8 +71,8 @@ class _BatchesScreenState extends ConsumerState<BatchesScreen> {
     final columns = [
       ColSpec(l10n.batchCode, flex: 2),
       ColSpec(l10n.model, flex: 4),
-      ColSpec(l10n.cutQty, flex: 2, numeric: true),
-      ColSpec(l10n.stagesWaiting, flex: 9),
+      ColSpec(l10n.cutQty, flex: 3, numeric: true),
+      ColSpec(l10n.stagesWaiting, flex: 8),
     ];
     return SectionScaffold(
       section: Section.production,
