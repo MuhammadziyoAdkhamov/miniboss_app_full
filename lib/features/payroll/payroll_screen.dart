@@ -504,6 +504,7 @@ class _PaymentFormState extends ConsumerState<PaymentForm> with FormSubmitMixin 
     final now = DateTime.now();
     final periods = [for (var i = 0; i < 12; i++) DateTime(now.year, now.month - i)];
     return FormScaffold(
+      onChanged: resetIdempotencyKey,
       formKey: _formKey,
       saveLabel: l10n.save,
       submitting: submitting,

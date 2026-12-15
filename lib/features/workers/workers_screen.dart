@@ -238,6 +238,7 @@ class _WorkerFormState extends ConsumerState<WorkerForm> with FormSubmitMixin {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return FormScaffold(
+      onChanged: resetIdempotencyKey,
       formKey: _formKey,
       saveLabel: l10n.save,
       submitting: submitting,

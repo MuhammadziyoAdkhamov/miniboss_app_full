@@ -158,9 +158,15 @@ class FormScaffold extends StatelessWidget {
     required this.submitting,
     this.canSave = true,
     this.footer,
+    this.onChanged,
   });
 
   final GlobalKey<FormState> formKey;
+
+  /// Har qanday maydon o'zgarganda chaqiriladi. Odatda
+  /// [FormSubmitMixin.resetIdempotencyKey] — o'zgargan ma'lumot eski
+  /// `Idempotency-Key` bilan yuborilmasin.
+  final VoidCallback? onChanged;
   final List<Widget> children;
   final String saveLabel;
   final VoidCallback onSave;
@@ -192,6 +198,7 @@ class FormScaffold extends StatelessWidget {
     return Form(
       key: formKey,
       autovalidateMode: AutovalidateMode.onUserInteraction,
+      onChanged: onChanged,
       child: Column(
         mainAxisSize: fill ? MainAxisSize.max : MainAxisSize.min,
         children: [
@@ -269,6 +276,7 @@ mixin FormSubmitMixin<W extends StatefulWidget> on State<W> {
   bool submitting = false;
   Map<String, String> serverErrors = const {};
   String? _idempotencyKey;
+  Object? _lastFingerprint;
 
   /// Formada ko'rsatilgan maydonlar — qolgan server xatolari snackbar
   /// orqali chiqadi (xato yo'qolib qolmasin).
@@ -286,13 +294,32 @@ mixin FormSubmitMixin<W extends StatefulWidget> on State<W> {
     setState(() => serverErrors = {...serverErrors}..remove(field));
   }
 
+  /// Ma'lumot o'zgardi — keyingi "Saqlash" yangi kalit bilan ketadi.
+  /// Aks holda tarmoq xatosidan keyin tahrirlangan forma eski kalit bilan
+  /// yuborilib, server eski javobni qaytarardi (yangi ma'lumot yo'qolardi).
+  void resetIdempotencyKey() => _idempotencyKey = null;
+
+  /// Hozirgi kalit (testlar uchun).
+  @visibleForTesting
+  String? get pendingIdempotencyKey => _idempotencyKey;
+
   /// [action] muvaffaqiyatli bo'lsa `true`.
+  ///
+  /// [fingerprint] — yuboriladigan ma'lumotning izi (Form.onChanged
+  /// ko'rmaydigan holatlar uchun, masalan sotuv qatorlari). Oldingi
+  /// urinishdagidan farq qilsa, yangi kalit olinadi.
   Future<bool> submit(
     Future<void> Function(String idempotencyKey) action, {
     String? successMessage,
     bool popOnSuccess = true,
+    Object? Function()? fingerprint,
   }) async {
     if (submitting) return false;
+    if (fingerprint != null) {
+      final current = fingerprint();
+      if (current != _lastFingerprint) _idempotencyKey = null;
+      _lastFingerprint = current;
+    }
     final l10n = context.l10n;
     setState(() {
       submitting = true;
@@ -319,6 +346,7 @@ mixin FormSubmitMixin<W extends StatefulWidget> on State<W> {
               action,
               successMessage: successMessage,
               popOnSuccess: popOnSuccess,
+              fingerprint: fingerprint,
             ),
           );
         },

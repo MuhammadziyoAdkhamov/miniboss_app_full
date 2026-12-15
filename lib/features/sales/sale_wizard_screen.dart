@@ -115,6 +115,13 @@ class _SaleWizardScreenState extends ConsumerState<SaleWizardScreen>
             key: key,
           ),
       successMessage: context.l10n.soldMessage,
+      // Qatorlar Form.onChanged ga kirmaydi — o'zgarsa, yangi kalit.
+      fingerprint: () => [
+        _customer?.id,
+        _date.toIso8601String(),
+        for (final r in _rows)
+          '${r.item?.modelId}|${r.qty.text}|${r.price.text}|${r.currency}',
+      ].join(';'),
     );
   }
 

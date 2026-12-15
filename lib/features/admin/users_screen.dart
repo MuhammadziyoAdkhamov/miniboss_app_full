@@ -205,6 +205,7 @@ class _UserFormState extends ConsumerState<UserForm> with FormSubmitMixin {
     final session = ref.watch(sessionProvider);
     final branchFixed = _role != Role.assistantManager;
     return FormScaffold(
+      onChanged: resetIdempotencyKey,
       formKey: _formKey,
       saveLabel: l10n.save,
       submitting: submitting,
@@ -290,6 +291,7 @@ class _ResetPasswordFormState extends ConsumerState<ResetPasswordForm> with Form
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return FormScaffold(
+      onChanged: resetIdempotencyKey,
       formKey: _formKey,
       saveLabel: l10n.save,
       submitting: submitting,

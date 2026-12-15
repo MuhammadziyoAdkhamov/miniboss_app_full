@@ -93,9 +93,21 @@ class ApiClient {
     Map<String, Object?>? query,
     int limit = 500,
   }) async {
-    final json = await get(path, query: {...?query, 'page': 1, 'limit': limit});
-    return asList(json['items']);
+    // Server bir sahifada ko'pi bilan 500 ta beradi — `total` ga yetguncha
+    // sahifalab olamiz, aks holda hisob-kitoblar jimgina kesilib qolardi.
+    final items = <Map<String, dynamic>>[];
+    for (var page = 1; page <= maxPages; page++) {
+      final json = await get(path, query: {...?query, 'page': page, 'limit': limit});
+      final chunk = asList(json['items']);
+      items.addAll(chunk);
+      final total = json['total'];
+      if (chunk.length < limit || (total is int && items.length >= total)) break;
+    }
+    return items;
   }
+
+  /// getAll uchun xavfsizlik chegarasi (500 × 40 = 20 000 yozuv).
+  static const maxPages = 40;
 
   Future<Map<String, dynamic>> post(
     String path, {

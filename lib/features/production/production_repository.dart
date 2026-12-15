@@ -31,6 +31,9 @@ class ProductionRepository {
 
   final ApiClient _api;
 
+  /// Bosh sahifa hisobida bir vaqtda so'raladigan partiya tafsilotlari.
+  static const detailConcurrency = 8;
+
   /// Ochiq partiyalar soni, bosqichlarda kutayotgan dona (ochiq
   /// partiyalar tafsilotidan) va bugun bajarilgan ish.
   Future<ProductionSummary> summary({int? branchId}) async {
@@ -38,11 +41,16 @@ class ProductionRepository {
     final open = await _api.getAll(
       '/batches',
       query: {'filial_id': branchId, 'status': BatchStatus.open.wire},
-      limit: 200,
     );
-    final details = await Future.wait([
-      for (final b in open) batch(asInt(b['id'])),
-    ]);
+    // Ro'yxatda bosqichlar yo'q — tafsilotni 8 tadan so'raymiz, serverni
+    // bir vaqtda yuzlab so'rov bilan bosmaslik uchun.
+    final details = <Batch>[];
+    for (var i = 0; i < open.length; i += detailConcurrency) {
+      final chunk = open.skip(i).take(detailConcurrency);
+      details.addAll(
+        await Future.wait([for (final b in chunk) batch(asInt(b['id']))]),
+      );
+    }
     final waiting = details.fold<int>(
       0,
       (sum, b) => sum + b.stages.fold<int>(0, (s, st) => s + st.waiting),

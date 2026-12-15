@@ -59,9 +59,18 @@ class AuthInterceptor extends Interceptor {
       return;
     }
 
-    final refreshed = await (_refreshing ??= _refresh().whenComplete(() {
-      _refreshing = null;
-    }));
+    // So'rov eski token bilan ketgan, token esa allaqachon yangilangan
+    // bo'lsa (boshqa so'rov refresh qilgan) — refreshsiz qayta yuboramiz.
+    final sentAuth = options.headers['Authorization'];
+    final current = await storage.read();
+    final alreadyRefreshed = current != null &&
+        sentAuth is String &&
+        sentAuth != 'Bearer ${current.access}';
+
+    final refreshed = alreadyRefreshed ||
+        await (_refreshing ??= _refresh().whenComplete(() {
+          _refreshing = null;
+        }));
 
     if (!refreshed) {
       handler.next(err);

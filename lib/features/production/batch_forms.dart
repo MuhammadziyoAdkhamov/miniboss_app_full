@@ -116,6 +116,7 @@ class _NewBatchFormState extends ConsumerState<NewBatchForm>
       isEmpty: (list) => list.isEmpty,
       empty: EmptyView(text: l10n.noLotsWithStock),
       builder: (materials) => FormScaffold(
+        onChanged: resetIdempotencyKey,
         formKey: _formKey,
         saveLabel: l10n.save,
         submitting: submitting,
@@ -222,6 +223,7 @@ class _BatchNoteFormState extends ConsumerState<BatchNoteForm>
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return FormScaffold(
+      onChanged: resetIdempotencyKey,
       formKey: _formKey,
       saveLabel: l10n.save,
       submitting: submitting,
@@ -359,6 +361,7 @@ class _StageWorkFormState extends ConsumerState<StageWorkForm>
         icon: Icons.person_off_outlined,
       ),
       builder: (workerList) => FormScaffold(
+        onChanged: resetIdempotencyKey,
         formKey: _formKey,
         saveLabel: l10n.save,
         submitting: submitting,
@@ -531,6 +534,7 @@ class _DefectFormState extends ConsumerState<DefectForm> with FormSubmitMixin {
     final waiting = widget.stage.waiting;
     final qty = Fmt.parseInt(_qty.text) ?? 0;
     return FormScaffold(
+      onChanged: resetIdempotencyKey,
       formKey: _formKey,
       saveLabel: l10n.save,
       submitting: submitting,
@@ -616,6 +620,7 @@ class _RecordEditFormState extends ConsumerState<RecordEditForm>
         : widget.stage.waiting + r.qty;
     final qty = Fmt.parseInt(_qty.text) ?? 0;
     return FormScaffold(
+      onChanged: resetIdempotencyKey,
       formKey: _formKey,
       saveLabel: l10n.save,
       submitting: submitting,
@@ -692,6 +697,7 @@ class _OverheadFormState extends ConsumerState<OverheadForm> with FormSubmitMixi
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return FormScaffold(
+      onChanged: resetIdempotencyKey,
       formKey: _formKey,
       saveLabel: l10n.save,
       submitting: submitting,

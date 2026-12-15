@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/auth/auth_controller.dart';
+import '../core/domain/enums.dart';
 import '../features/admin/activity_screen.dart';
 import '../features/admin/users_screen.dart';
 import '../features/auth/login_screen.dart';
@@ -45,7 +46,10 @@ String? resolveRedirect(AuthState auth, String location) {
   final section = sectionForPath(location);
   if (section == null) return null;
   final allowed = menuFor(role).any((m) => m.section == section);
-  return allowed ? null : homePathFor(role);
+  if (!allowed) return homePathFor(role);
+  // Sotuvni faqat sotuvchi rasmiylashtiradi; boshliq sotuvlarni ko'radi xolos.
+  if (location.startsWith('/sales/new') && role != Role.seller) return '/sales';
+  return null;
 }
 
 int _id(GoRouterState state, String name) =>

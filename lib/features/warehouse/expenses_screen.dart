@@ -200,6 +200,7 @@ class _ExpenseFormState extends ConsumerState<ExpenseForm> with FormSubmitMixin 
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return FormScaffold(
+      onChanged: resetIdempotencyKey,
       formKey: _formKey,
       saveLabel: l10n.save,
       submitting: submitting,

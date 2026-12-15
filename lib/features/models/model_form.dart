@@ -230,6 +230,7 @@ class _ModelFormState extends ConsumerState<ModelForm> with FormSubmitMixin {
       );
     }
     return FormScaffold(
+      onChanged: resetIdempotencyKey,
       formKey: _formKey,
       saveLabel: l10n.save,
       submitting: submitting,

@@ -286,6 +286,7 @@ class _MaterialFormState extends ConsumerState<MaterialForm> with FormSubmitMixi
     final kg = Fmt.parse(_kg.text);
     final price = Fmt.parse(_price.text);
     return FormScaffold(
+      onChanged: resetIdempotencyKey,
       formKey: _formKey,
       saveLabel: l10n.save,
       submitting: submitting,

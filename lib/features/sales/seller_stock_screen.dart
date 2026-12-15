@@ -109,6 +109,7 @@ class _PriceFormState extends ConsumerState<PriceForm> with FormSubmitMixin {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return FormScaffold(
+      onChanged: resetIdempotencyKey,
       formKey: _formKey,
       saveLabel: l10n.save,
       submitting: submitting,
