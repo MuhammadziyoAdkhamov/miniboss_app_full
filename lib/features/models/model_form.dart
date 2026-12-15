@@ -381,7 +381,9 @@ class _ModelFormState extends ConsumerState<ModelForm> with FormSubmitMixin {
                         flex: 3,
                         child: NumberInput(
                           controller: r.price,
-                          label: l10n.priceUzs,
+                          // Tor ustun: "Narx" + "so'm" qo'shimchasi to'liq sig'adi.
+                          label: l10n.price,
+                          suffixText: l10n.currencyUzs,
                           required: r.enabled,
                           allowZero: true,
                           onChanged: (_) => setState(() {}),

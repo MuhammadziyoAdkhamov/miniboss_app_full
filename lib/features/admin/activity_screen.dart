@@ -125,6 +125,8 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
       section: Section.activity,
       title: l10n.section(Section.activity, role: session.me.role),
       showBranchPicker: false,
+      // Lenta tabiatan faqat o'qiladi — "Faqat ko'rish" belgisi ortiqcha.
+      accessOverride: Access.edit,
       body: Column(
         children: [
           FilterBar(

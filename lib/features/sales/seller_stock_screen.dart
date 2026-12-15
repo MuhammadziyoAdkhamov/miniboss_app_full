@@ -46,7 +46,7 @@ class SellerStockScreen extends ConsumerWidget {
         builder: (items) => RefreshIndicator(
           onRefresh: () => ref.refresh(sellerStockProvider.future),
           child: ListView.separated(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
             itemCount: items.length,
             separatorBuilder: (_, _) => const SizedBox(height: 8),
             itemBuilder: (_, i) {

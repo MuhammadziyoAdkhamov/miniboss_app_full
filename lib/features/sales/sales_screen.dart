@@ -125,6 +125,7 @@ class SaleTile extends StatelessWidget {
     final items = s.items.map((i) => '${i.modelName} × ${i.qty}').join(', ');
     return Card(
       child: ListTile(
+        onTap: onLongPress,
         onLongPress: onLongPress,
         title: Text(
           s.customerName,

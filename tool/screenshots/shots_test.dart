@@ -1,4 +1,4 @@
-﻿// Ekran rasmlari: `flutter test tool/screenshots/shots_test.dart
+// Ekran rasmlari: `flutter test tool/screenshots/shots_test.dart
 //   --dart-define=SHOTS_DIR=<papka>`
 //
 // Ilovani demo backend bilan ochadi, haqiqiy shriftlar (Inter, Material
@@ -139,6 +139,33 @@ void main() {
     _shot(name, (tester) async {
       await _open(tester, login: login, size: size);
       await _go(tester, path);
+      await _snap(tester, name);
+    });
+  }
+
+  // Formalar va oynalar: ekranni ochib, ko'rsatilgan matnli tugmani bosadi.
+  final taps = <(String, String, String, List<String>)>[
+    ('30_form_material', '900000003', '/materials', ['Xomashyo qo\'shish']),
+    ('31_form_expense', '900000003', '/home', ['Xarajat qo\'shish']),
+    ('32_form_batch', '900000001', '/production', ['Yangi partiya']),
+    ('33_sheet_stage_done', '900000001', '/production/3', ['Bajarildi']),
+    ('34_sheet_actions', '900000003', '/materials', ['Interlok, qora']),
+    ('35_dialog_delete', '900000003', '/materials', ['Interlok, qora', "O'chirish"]),
+    ('36_more_menu', '900000000', '/stats', ['Yana']),
+    ('37_form_worker', '900000001', '/workers', ['Yangi hodim']),
+    ('38_form_model', '900000001', '/models', ['Yangi model']),
+    ('39_wizard_lines', '900000004', '/sales/new', ["Akmal Chorsu do'koni", 'Keyingi']),
+  ];
+  for (final (name, login, path, labels) in taps) {
+    _shot(name, (tester) async {
+      await _open(tester, login: login, size: phone);
+      await _go(tester, path);
+      for (final label in labels) {
+        final target = find.text(label);
+        if (target.evaluate().isEmpty) break;
+        await tester.tap(target.first, warnIfMissed: false);
+        await _settle(tester, frames: 10);
+      }
       await _snap(tester, name);
     });
   }

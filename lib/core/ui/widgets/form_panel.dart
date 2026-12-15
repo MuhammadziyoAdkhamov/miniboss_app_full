@@ -34,7 +34,7 @@ Future<T?> openFormPanel<T>(
             color: Colors.white,
             shadowColor: const Color(0x660B1B3F),
             child: SafeArea(
-              child: _PanelBody(title: title, builder: builder),
+              child: _PanelBody(title: title, builder: builder, fill: true),
             ),
           ),
         ),
@@ -47,9 +47,12 @@ Future<T?> openFormPanel<T>(
       ),
     );
   }
+  // Telefonda forma pastki menyu ustidan butun ekranni egallaydi (iOS
+  // modal oynasi kabi) — menyu joy olmaydi va chalg'itmaydi.
   if (asSheet) {
     return showModalBottomSheet<T>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
@@ -66,7 +69,7 @@ Future<T?> openFormPanel<T>(
       ),
     );
   }
-  return Navigator.of(context).push<T>(
+  return Navigator.of(context, rootNavigator: true).push<T>(
     MaterialPageRoute(
       fullscreenDialog: true,
       builder: (pageContext) => Scaffold(
@@ -76,7 +79,7 @@ Future<T?> openFormPanel<T>(
           backgroundColor: Colors.white,
           centerTitle: true,
         ),
-        body: SafeArea(top: false, child: builder(pageContext)),
+        body: _FormFill(child: SafeArea(top: false, child: builder(pageContext))),
       ),
     ),
   );
@@ -87,11 +90,15 @@ class _PanelBody extends StatelessWidget {
     required this.title,
     required this.builder,
     this.showClose = true,
+    this.fill = false,
   });
 
   final String title;
   final WidgetBuilder builder;
   final bool showClose;
+
+  /// Panel butun balandlikda — forma ham to'ldiradi, tugma pastda.
+  final bool fill;
 
   @override
   Widget build(BuildContext context) {
@@ -119,10 +126,24 @@ class _PanelBody extends StatelessWidget {
           ),
         ),
         const Divider(),
-        Flexible(child: builder(context)),
+        if (fill)
+          Expanded(child: _FormFill(child: Builder(builder: builder)))
+        else
+          Flexible(child: builder(context)),
       ],
     );
   }
+}
+
+/// Forma butun balandlikni egallagan joyda (to'liq ekran, yon panel).
+class _FormFill extends InheritedWidget {
+  const _FormFill({required super.child});
+
+  static bool of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_FormFill>() != null;
+
+  @override
+  bool updateShouldNotify(_FormFill oldWidget) => false;
 }
 
 /// Forma qobig'i: maydonlar aylantiriladi, asosiy tugma pastda butun
@@ -153,25 +174,28 @@ class FormScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // To'liq ekran yoki yon panelda — maydonlar joyni to'ldiradi, "Saqlash"
+    // ekranning pastida turadi (TZ). Pastdan chiqadigan oynada — kontent
+    // balandligida.
+    final fill = _FormFill.of(context);
+    final fields = ListView(
+      shrinkWrap: !fill,
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+      children: [
+        for (final child in children)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 16),
+            child: child,
+          ),
+      ],
+    );
     return Form(
       key: formKey,
       autovalidateMode: AutovalidateMode.onUserInteraction,
       child: Column(
-        mainAxisSize: MainAxisSize.min,
+        mainAxisSize: fill ? MainAxisSize.max : MainAxisSize.min,
         children: [
-          Flexible(
-            child: ListView(
-              shrinkWrap: true,
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
-              children: [
-                for (final child in children)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 16),
-                    child: child,
-                  ),
-              ],
-            ),
-          ),
+          if (fill) Expanded(child: fields) else Flexible(child: fields),
           DecoratedBox(
             decoration: const BoxDecoration(
               color: Colors.white,

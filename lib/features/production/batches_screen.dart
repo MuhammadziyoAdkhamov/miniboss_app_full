@@ -83,9 +83,9 @@ class _BatchesScreenState extends ConsumerState<BatchesScreen> {
         children: [
           _DashboardStrip(branchId: branch),
           Padding(
-            padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
-            child: Align(
-              alignment: AlignmentDirectional.centerStart,
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+            child: SizedBox(
+              width: double.infinity,
               child: SegmentedButton<BatchStatus>(
                 showSelectedIcon: false,
                 segments: [
@@ -169,28 +169,36 @@ class _BatchTile extends ConsumerWidget {
     }
     return Card(
       child: InkWell(
-        borderRadius: BorderRadius.circular(12),
         onTap: open,
         onLongPress: onLongPress,
         child: Padding(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  ModelImage(url: batch.modelImage, name: modelName),
-                  const SizedBox(width: 12),
+                  ModelImage(url: batch.modelImage, name: modelName, size: 52),
+                  const SizedBox(width: 14),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(batch.code, style: Theme.of(context).textTheme.titleMedium),
                         Text(
                           modelName,
-                          style: const TextStyle(fontSize: 16),
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: -0.2,
+                            color: batch.modelName == null ? AppColors.ink2 : AppColors.ink,
+                          ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          '${batch.code} · ${Fmt.date(batch.createdAt)}',
+                          style: const TextStyle(fontSize: 15, color: AppColors.ink2),
                         ),
                       ],
                     ),
@@ -198,14 +206,19 @@ class _BatchTile extends ConsumerWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Text(Fmt.integer(batch.cutQty), style: AppTheme.number(context)),
-                      Text(l10n.cutQtyShort, style: const TextStyle(fontSize: 13)),
+                      Text(Fmt.integer(batch.cutQty), style: AppTheme.number(context, size: 20)),
+                      Text(l10n.cutQtyShort, style: const TextStyle(fontSize: 14, color: AppColors.ink2)),
                     ],
                   ),
+                  const SizedBox(width: 2),
+                  const Icon(Icons.chevron_right_rounded, color: AppColors.ink3),
                 ],
               ),
-              const SizedBox(height: 10),
-              StageStrip(stages: stages),
+              const SizedBox(height: 14),
+              if (detail.hasValue)
+                BatchProgress(stages: stages, cutQty: batch.cutQty)
+              else
+                const LinearProgressIndicator(minHeight: 8),
             ],
           ),
         ),
@@ -254,26 +267,28 @@ class _DashboardStrip extends ConsumerWidget {
     final value = ref.watch(productionSummaryProvider(branchId));
     final d = value.hasValue ? value.requireValue : null;
     String show(int? v) => d == null ? '…' : Fmt.integer(v ?? 0);
+    // Bitta ixcham kartochka: ro'yxat uchun joy qoladi.
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
-      child: CardGrid(
-        children: [
-          StatCard(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+      child: MetricStrip(
+        items: [
+          Metric(
             label: l10n.openBatches,
             value: show(d?.openBatches),
-            icon: Icons.layers_outlined,
+            icon: Icons.layers_rounded,
+            color: AppColors.primary,
           ),
-          StatCard(
+          Metric(
             label: l10n.waitingInStages,
-            value: d == null ? '…' : Fmt.pcs(d.waitingQty),
-            icon: Icons.hourglass_bottom,
-            valueColor: AppTheme.warning,
+            value: show(d?.waitingQty),
+            icon: Icons.hourglass_top_rounded,
+            color: AppTheme.warning,
           ),
-          StatCard(
+          Metric(
             label: l10n.todayDone,
-            value: d == null ? '…' : Fmt.pcs(d.todayDoneQty),
-            icon: Icons.task_alt,
-            valueColor: AppTheme.success,
+            value: show(d?.todayDoneQty),
+            icon: Icons.task_alt_rounded,
+            color: AppTheme.success,
           ),
         ],
       ),

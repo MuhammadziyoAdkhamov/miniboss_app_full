@@ -42,7 +42,7 @@ class FinishedScreen extends ConsumerWidget {
         builder: (items) => RefreshIndicator(
           onRefresh: () => ref.refresh(finishedStockProvider(branch).future),
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
             children: [
               StatCard(
                 label: l10n.finishedTotal,

@@ -157,7 +157,7 @@ class _TabBody<T> extends ConsumerWidget {
       builder: (data) => RefreshIndicator(
         onRefresh: () => ref.refresh(provider.future),
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 32),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
           children: builder(context, data),
         ),
       ),
@@ -177,60 +177,65 @@ class _OverviewTab extends StatelessWidget {
     return _TabBody<StatsOverview>(
       provider: statsOverviewProvider(filter),
       builder: (context, o) => [
+        HeroCard(
+          label: l10n.statsNetProfit,
+          value: Fmt.uzs(o.netProfitUzs),
+          note: l10n.netProfitNote,
+          icon: Icons.trending_up_rounded,
+          valueColor: o.netProfitUzs < 0 ? const Color(0xFFFF8A8A) : Colors.white,
+          onTap: () => onOpenTab(_StatsScreenState.profitTab),
+          rows: [
+            (l10n.revenue, Fmt.uzs(o.soldUzs)),
+            (l10n.statCostOfGoods, Fmt.uzs(o.costOfGoodsUzs)),
+          ],
+        ),
+        const SizedBox(height: 14),
         CardGrid(
           children: [
             StatCard(
               label: l10n.statProduced,
               value: Fmt.pcs(o.producedQty),
-              icon: Icons.precision_manufacturing_outlined,
+              icon: Icons.precision_manufacturing_rounded,
+              tint: AppColors.teal,
               onTap: () => onOpenTab(1),
             ),
             StatCard(
               label: l10n.statSold,
               value: Fmt.uzs(o.soldUzs),
               note: Fmt.pcs(o.soldQty),
-              icon: Icons.point_of_sale_outlined,
+              icon: Icons.point_of_sale_rounded,
+              tint: AppColors.success,
               onTap: () => onOpenTab(4),
             ),
             StatCard(
               label: l10n.statMaterialPurchase,
               value: Fmt.uzs(o.materialUzs),
-              icon: Icons.inventory_2_outlined,
+              icon: Icons.inventory_2_rounded,
+              tint: AppColors.indigo,
               onTap: () => onOpenTab(5),
             ),
             StatCard(
               label: l10n.navExpenses,
               value: Fmt.uzs(o.expenseUzs),
-              icon: Icons.receipt_long_outlined,
+              icon: Icons.receipt_long_rounded,
+              tint: AppColors.pink,
               onTap: () => onOpenTab(5),
             ),
             StatCard(
               label: l10n.statPayroll,
               value: Fmt.uzs(o.payrollUzs),
-              icon: Icons.payments_outlined,
+              icon: Icons.payments_rounded,
+              tint: AppColors.violet,
               onTap: () => onOpenTab(2),
             ),
             StatCard(
               label: l10n.statProfit,
               value: Fmt.uzs(o.profitUzs),
               note: l10n.profitNote,
-              icon: Icons.account_balance_outlined,
+              icon: Icons.account_balance_rounded,
+              tint: AppColors.warning,
               valueColor: o.profitUzs < 0 ? AppTheme.danger : AppTheme.success,
               onTap: () => onOpenTab(5),
-            ),
-            StatCard(
-              label: l10n.statCostOfGoods,
-              value: Fmt.uzs(o.costOfGoodsUzs),
-              icon: Icons.calculate_outlined,
-              onTap: () => onOpenTab(_StatsScreenState.profitTab),
-            ),
-            StatCard(
-              label: l10n.statsNetProfit,
-              value: Fmt.uzs(o.netProfitUzs),
-              note: l10n.netProfitNote,
-              icon: Icons.trending_up,
-              valueColor: o.netProfitUzs < 0 ? AppTheme.danger : AppTheme.success,
-              onTap: () => onOpenTab(_StatsScreenState.profitTab),
             ),
           ],
         ),
@@ -477,9 +482,7 @@ class _FinanceTab extends StatelessWidget {
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: DataTable(
-                headingTextStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Colors.black87),
-                dataTextStyle: const TextStyle(fontSize: 15, color: Colors.black87),
-                columns: [
+                                                columns: [
                   DataColumn(label: Text(l10n.month)),
                   for (final s in series) DataColumn(label: Text(s), numeric: true),
                 ],
@@ -644,7 +647,7 @@ class _BatchCostsTabState extends ConsumerState<_BatchCostsTab> {
             builder: (rows) => RefreshIndicator(
               onRefresh: () => ref.refresh(provider.future),
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(12, 8, 12, 32),
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
                 children: [
                   for (final r in rows)
                     Padding(

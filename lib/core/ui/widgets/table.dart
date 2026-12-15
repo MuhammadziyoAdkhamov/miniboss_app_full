@@ -22,25 +22,32 @@ class TableHeader extends StatelessWidget {
   /// Qatorlarda rasm bo'lsa, sarlavha ham shuncha suriladi.
   final double leadingWidth;
 
+  /// Qatorlar bilan bir chiziqda: ro'yxat cheti (16) + kartochka ichi (16).
   @override
   Widget build(BuildContext context) {
-    final style = Theme.of(context).textTheme.labelLarge?.copyWith(
-          color: Theme.of(context).colorScheme.onSurfaceVariant,
-          fontWeight: FontWeight.w600,
-        );
-    return Container(
-      padding: const EdgeInsets.fromLTRB(28, 10, 28, 10),
-      color: Theme.of(context).colorScheme.surfaceContainerHighest,
+    const style = TextStyle(
+      fontSize: 14,
+      fontWeight: FontWeight.w600,
+      letterSpacing: 0.2,
+      color: AppColors.ink2,
+    );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(32, 14, 32, 6),
       child: Row(
         children: [
           if (leadingWidth > 0) SizedBox(width: leadingWidth),
           for (final c in columns)
             Expanded(
               flex: c.flex,
-              child: Text(
-                c.label,
-                style: style,
-                textAlign: c.numeric ? TextAlign.end : TextAlign.start,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: _cellGap),
+                child: Text(
+                  c.label.toUpperCase(),
+                  style: style,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: c.numeric ? TextAlign.end : TextAlign.start,
+                ),
               ),
             ),
         ],
@@ -48,6 +55,9 @@ class TableHeader extends StatelessWidget {
     );
   }
 }
+
+/// Ustunlar orasidagi yarim bo'shliq (har katakning ikki chetida).
+const double _cellGap = 8;
 
 /// Keng ekrandagi jadval qatori. Bosish va bosib turish qo'llanadi.
 class TableRowTile extends StatelessWidget {
@@ -76,11 +86,10 @@ class TableRowTile extends StatelessWidget {
       button: onTap != null,
       child: Card(
         child: InkWell(
-          borderRadius: BorderRadius.circular(12),
           onTap: onTap,
           onLongPress: onLongPress,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 56),
+            constraints: const BoxConstraints(minHeight: 60),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               child: Row(
@@ -89,11 +98,14 @@ class TableRowTile extends StatelessWidget {
                   for (var i = 0; i < cells.length; i++)
                     Expanded(
                       flex: columns[i].flex,
-                      child: Align(
-                        alignment: columns[i].numeric
-                            ? AlignmentDirectional.centerEnd
-                            : AlignmentDirectional.centerStart,
-                        child: cells[i],
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: _cellGap),
+                        child: Align(
+                          alignment: columns[i].numeric
+                              ? AlignmentDirectional.centerEnd
+                              : AlignmentDirectional.centerStart,
+                          child: cells[i],
+                        ),
                       ),
                     ),
                 ],

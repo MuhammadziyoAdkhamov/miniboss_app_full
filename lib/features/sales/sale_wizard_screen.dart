@@ -144,8 +144,11 @@ class _SaleWizardScreenState extends ConsumerState<SaleWizardScreen>
                     _ => _totalStep(),
                   },
                 ),
-                Material(
-                  elevation: 4,
+                DecoratedBox(
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    border: Border(top: BorderSide(color: AppColors.separator)),
+                  ),
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
                     child: Row(
@@ -428,43 +431,48 @@ class _StepHeader extends StatelessWidget {
   final List<String> steps;
   final int current;
 
+  /// Teng kenglikdagi qismlar: ustida chiziq (o'tilgan — ko'k), ostida
+  /// "1. Mijoz" — tor ekranda ham nom to'liq ko'rinadi.
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-      child: Row(
-        children: [
-          for (var i = 0; i < steps.length; i++) ...[
-            CircleAvatar(
-              radius: 16,
-              backgroundColor: i <= current ? scheme.primary : scheme.surfaceContainerHighest,
-              child: Text(
-                '${i + 1}',
-                style: TextStyle(
-                  color: i <= current ? scheme.onPrimary : scheme.onSurfaceVariant,
-                  fontWeight: FontWeight.w700,
+    return Semantics(
+      label: '${current + 1} / ${steps.length}: ${steps[current]}',
+      excludeSemantics: true,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
+        child: Row(
+          children: [
+            for (var i = 0; i < steps.length; i++) ...[
+              if (i > 0) const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 250),
+                      height: 5,
+                      decoration: BoxDecoration(
+                        color: i <= current ? AppColors.primary : AppColors.separator,
+                        borderRadius: BorderRadius.circular(3),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      '${i + 1}. ${steps[i]}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: i == current ? FontWeight.w700 : FontWeight.w500,
+                        color: i <= current ? AppColors.ink : AppColors.ink2,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ),
-            const SizedBox(width: 6),
-            Flexible(
-              child: Text(
-                steps[i],
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: i == current ? FontWeight.w700 : FontWeight.normal,
-                ),
-              ),
-            ),
-            if (i < steps.length - 1)
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 6),
-                child: Icon(Icons.chevron_right),
-              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

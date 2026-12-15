@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../l10n.dart';
+import '../theme.dart';
+import 'common.dart';
 
-/// Bosib turish menyusidagi qo'shimcha amal.
+/// Amallar oynasidagi qo'shimcha amal.
 class ItemAction {
   const ItemAction({
     required this.label,
@@ -17,9 +19,9 @@ class ItemAction {
   final bool destructive;
 }
 
-/// Bosib turish (long press) menyusi: "Tahrirlash" va "O'chirish".
-/// O'chirishdan oldin tasdiqlash oynasi chiqadi, unda nima o'chirilishi
-/// yoziladi.
+/// Qator amallari (bosish yoki bosib turish): "Tahrirlash", "O'chirish"
+/// va qo'shimchalar — iOS "action sheet" ko'rinishida. O'chirishdan oldin
+/// tasdiqlash oynasi chiqadi, unda nima o'chirilishi yoziladi.
 Future<void> showItemActions(
   BuildContext context, {
   required String title,
@@ -29,52 +31,71 @@ Future<void> showItemActions(
   List<ItemAction> extra = const [],
 }) async {
   final l10n = context.l10n;
-  final error = Theme.of(context).colorScheme.error;
+  final rows = <(String, IconData, Color, bool, String)>[
+    if (onEdit != null) ('edit', Icons.edit_rounded, AppColors.primary, false, l10n.edit),
+    for (var i = 0; i < extra.length; i++)
+      (
+        'extra$i',
+        extra[i].icon,
+        extra[i].destructive ? AppColors.danger : AppColors.primary,
+        extra[i].destructive,
+        extra[i].label,
+      ),
+    if (onDelete != null)
+      ('delete', Icons.delete_rounded, AppColors.danger, true, deleteLabel ?? l10n.delete),
+  ];
   final choice = await showModalBottomSheet<String>(
     context: context,
-    showDragHandle: true,
+    useRootNavigator: true,
+    backgroundColor: AppColors.background,
     builder: (sheetContext) => SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-            child: Text(
-              title,
-              style: Theme.of(sheetContext).textTheme.titleMedium,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          if (onEdit != null)
-            ListTile(
-              leading: const Icon(Icons.edit_outlined),
-              title: Text(l10n.edit),
-              onTap: () => Navigator.pop(sheetContext, 'edit'),
-            ),
-          for (var i = 0; i < extra.length; i++)
-            ListTile(
-              leading: Icon(
-                extra[i].icon,
-                color: extra[i].destructive ? error : null,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
+              child: Text(
+                title,
+                style: Theme.of(sheetContext).textTheme.titleMedium,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
               ),
-              title: Text(
-                extra[i].label,
-                style: TextStyle(color: extra[i].destructive ? error : null),
-              ),
-              onTap: () => Navigator.pop(sheetContext, 'extra$i'),
             ),
-          if (onDelete != null)
-            ListTile(
-              leading: Icon(Icons.delete_outline, color: error),
-              title: Text(
-                deleteLabel ?? l10n.delete,
-                style: TextStyle(color: error),
+            Card(
+              child: Column(
+                children: [
+                  for (final (i, r) in rows.indexed) ...[
+                    if (i > 0) const Divider(indent: 68),
+                    ListTile(
+                      minTileHeight: 60,
+                      leading: IconBadge(r.$2, color: r.$3, size: 38),
+                      title: Text(
+                        r.$5,
+                        style: TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w600,
+                          color: r.$4 ? AppColors.danger : AppColors.ink,
+                        ),
+                      ),
+                      onTap: () => Navigator.pop(sheetContext, r.$1),
+                    ),
+                  ],
+                ],
               ),
-              onTap: () => Navigator.pop(sheetContext, 'delete'),
             ),
-          const SizedBox(height: 8),
-        ],
+            const SizedBox(height: 10),
+            SizedBox(
+              height: 56,
+              child: ElevatedButton(
+                onPressed: () => Navigator.pop(sheetContext),
+                child: Text(l10n.cancel, style: const TextStyle(fontSize: 17)),
+              ),
+            ),
+          ],
+        ),
       ),
     ),
   );
@@ -107,22 +128,40 @@ Future<bool> confirmDialog(
   final result = await showDialog<bool>(
     context: context,
     builder: (dialogContext) => AlertDialog(
-      title: Text(title),
-      content: Text(message, style: const TextStyle(fontSize: 17)),
+      icon: destructive
+          ? const Center(
+              child: IconBadge(Icons.delete_rounded, color: AppColors.danger, size: 56),
+            )
+          : null,
+      title: Text(title, textAlign: TextAlign.center),
+      content: Text(
+        message,
+        textAlign: TextAlign.center,
+        style: const TextStyle(fontSize: 17, color: AppColors.ink2),
+      ),
+      actionsPadding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
       actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext, false),
-          child: Text(l10n.cancel),
-        ),
-        FilledButton(
-          style: destructive
-              ? FilledButton.styleFrom(
-                  backgroundColor: Theme.of(dialogContext).colorScheme.error,
-                  minimumSize: const Size(64, 48),
-                )
-              : FilledButton.styleFrom(minimumSize: const Size(64, 48)),
-          onPressed: () => Navigator.pop(dialogContext, true),
-          child: Text(confirmLabel),
+        Row(
+          children: [
+            Expanded(
+              child: OutlinedButton(
+                style: OutlinedButton.styleFrom(minimumSize: const Size(0, 52)),
+                onPressed: () => Navigator.pop(dialogContext, false),
+                child: Text(l10n.cancel),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: FilledButton(
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size(0, 52),
+                  backgroundColor: destructive ? AppColors.danger : null,
+                ),
+                onPressed: () => Navigator.pop(dialogContext, true),
+                child: Text(confirmLabel),
+              ),
+            ),
+          ],
         ),
       ],
     ),

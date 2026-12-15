@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:miniboss_tikuv_sexi/core/auth/access.dart';
 import 'package:miniboss_tikuv_sexi/core/auth/auth_controller.dart';
@@ -41,6 +42,24 @@ void main() {
       expect(Fmt.parse('12.5'), 12.5);
       expect(Fmt.parse(''), isNull);
       expect(Fmt.parseInt('12,5'), isNull);
+    });
+    test("yozishda guruhlash, kursor o'rtadan sakramaydi", () {
+      final f = GroupedNumberFormatter(decimals: 2);
+      TextEditingValue edit(String old, String text, int cursor) => f.formatEditUpdate(
+            TextEditingValue(text: old),
+            TextEditingValue(text: text, selection: TextSelection.collapsed(offset: cursor)),
+          );
+      // Oxiriga yozish: guruhlanadi, kursor oxirida.
+      final a = edit('125 000', '1250000', 7);
+      expect(a.text, '1 250 000');
+      expect(a.selection.end, 9);
+      // "1 250 000" da 2 ni 3 ga almashtirish: kursor "3" dan keyin qoladi.
+      final b = edit('1 250 000', '1 350 000', 3);
+      expect(b.text, '1 350 000');
+      expect(b.selection.end, 3);
+      // Kasr: vergul va nuqta qabul qilinadi, 2 xonadan ortig'i yo'q.
+      expect(edit('12', '12.5', 4).text, '12,5');
+      expect(edit('12,55', '12,555', 6).text, '12,55');
     });
   });
 

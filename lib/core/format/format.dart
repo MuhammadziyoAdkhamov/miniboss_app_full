@@ -120,9 +120,24 @@ class GroupedNumberFormatter extends TextInputFormatter {
       buf.write(intDigits[i]);
     }
     final formatted = parts.length > 1 ? '$buf,${parts[1]}' : buf.toString();
+
+    // Kursor o'rnini saqlash: o'rtadagi raqam tuzatilganda kursor oxiriga
+    // sakramasin. Kursorgacha nechta belgi (raqam/vergul) bo'lsa, yangi
+    // matnda ham shuncha belgidan keyin qo'yiladi.
+    final cursor = newValue.selection.end.clamp(0, newValue.text.length);
+    final before = newValue.text
+        .substring(0, cursor)
+        .replaceAll(RegExp(r'[\s ]'), '')
+        .length;
+    var offset = 0;
+    var seen = 0;
+    while (offset < formatted.length && seen < before) {
+      if (formatted[offset] != ' ') seen++;
+      offset++;
+    }
     return TextEditingValue(
       text: formatted,
-      selection: TextSelection.collapsed(offset: formatted.length),
+      selection: TextSelection.collapsed(offset: offset),
     );
   }
 }

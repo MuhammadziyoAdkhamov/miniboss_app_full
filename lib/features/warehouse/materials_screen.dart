@@ -215,6 +215,8 @@ class _MaterialTile extends StatelessWidget {
     }
     return Card(
       child: ListTile(
+        // Bosish ham amallarni ochadi — bosib turishni bilmaganlar uchun.
+        onTap: onLongPress,
         onLongPress: onLongPress,
         title: Text(m.title),
         subtitle: Text(

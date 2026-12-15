@@ -28,8 +28,8 @@ class PagedListView<T> extends StatefulWidget {
     this.onEmptyAction,
     this.groupOf,
     this.groupHeaderBuilder,
-    this.padding = const EdgeInsets.fromLTRB(12, 8, 12, 96),
-    this.separator = 8,
+    this.padding = const EdgeInsets.fromLTRB(16, 8, 16, 104),
+    this.separator = 10,
   });
 
   final Future<PageResult<T>> Function(int page) fetch;
@@ -92,8 +92,11 @@ class _PagedListViewState<T> extends State<PagedListView<T>> {
   }
 
   void _onScroll() {
-    if (!_scroll.hasClients) return;
+    if (!mounted || !_scroll.hasClients) return;
     final pos = _scroll.position;
+    // Ro'yxat hali chizilmagan (yoki boshqa sahifaga o'tilgan) bo'lsa,
+    // o'lchamlar yo'q — maxScrollExtent null tekshiruvida yiqiladi.
+    if (!pos.hasContentDimensions || !pos.hasPixels) return;
     if (pos.pixels > pos.maxScrollExtent - 400) unawaited(_loadNext());
   }
 

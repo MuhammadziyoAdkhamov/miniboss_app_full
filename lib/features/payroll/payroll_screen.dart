@@ -141,7 +141,7 @@ class _PayrollScreenState extends ConsumerState<PayrollScreen> {
               builder: (list) => RefreshIndicator(
                 onRefresh: () => ref.refresh(payrollRowsProvider(key).future),
                 child: ListView.separated(
-                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 32),
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
                   itemCount: list.length,
                   separatorBuilder: (_, _) => const SizedBox(height: 8),
                   itemBuilder: (_, i) {
@@ -338,7 +338,7 @@ class _PayrollDetailScreenState extends ConsumerState<PayrollDetailScreen> {
     final l10n = context.l10n;
     final row = data.summary;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
       children: [
         Text(l10n.monthLabel(widget.month), style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 12),
@@ -387,26 +387,31 @@ class _PayrollDetailScreenState extends ConsumerState<PayrollDetailScreen> {
                     title: Text(p.isAdvance ? l10n.advance : l10n.salary),
                     subtitle: Text([Fmt.date(p.date), ?p.note].join(' · ')),
                     trailing: Text(Fmt.uzs(p.amount), style: AppTheme.number(context, size: 16)),
-                    onLongPress: canEdit
-                        ? () => showItemActions(
-                              context,
-                              title: '${p.isAdvance ? l10n.advance : l10n.salary} · ${Fmt.uzs(p.amount)}',
-                              onDelete: () async {
-                                try {
-                                  await ref.read(payrollRepositoryProvider).deletePayment(p);
-                                  showMessage(l10n.deleted);
-                                  _reload();
-                                } on Object catch (e) {
-                                  showMessage(failureText(l10n, e), isError: true);
-                                }
-                              },
-                            )
-                        : null,
+                    // Bosish ham amallarni ochadi — bosib turishni bilmaganlar uchun.
+                    onTap: canEdit ? () => _paymentActions(p) : null,
+                    onLongPress: canEdit ? () => _paymentActions(p) : null,
                   ),
               ],
             ),
           ),
       ],
+    );
+  }
+
+  Future<void> _paymentActions(Payment p) {
+    final l10n = context.l10n;
+    return showItemActions(
+      context,
+      title: '${p.isAdvance ? l10n.advance : l10n.salary} · ${Fmt.uzs(p.amount)}',
+      onDelete: () async {
+        try {
+          await ref.read(payrollRepositoryProvider).deletePayment(p);
+          showMessage(l10n.deleted);
+          _reload();
+        } on Object catch (e) {
+          showMessage(failureText(l10n, e), isError: true);
+        }
+      },
     );
   }
 }

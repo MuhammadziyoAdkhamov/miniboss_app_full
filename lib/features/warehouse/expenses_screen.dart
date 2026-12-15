@@ -92,24 +92,28 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
               ],
             ),
           ),
-        itemBuilder: (context, e) => Card(
+        itemBuilder: (context, e) {
+          final actions = canEdit
+              ? () => showItemActions(
+                    context,
+                    title: e.name,
+                    onEdit: () => _openForm(e),
+                    onDelete: () async {
+                      try {
+                        await ref.read(warehouseRepositoryProvider).deleteExpense(e.id);
+                        showMessage(l10n.deleted);
+                        _refresh();
+                      } on Object catch (err) {
+                        showMessage(failureText(l10n, err), isError: true);
+                      }
+                    },
+                  )
+              : null;
+          return Card(
           child: ListTile(
-            onLongPress: canEdit
-                ? () => showItemActions(
-                      context,
-                      title: e.name,
-                      onEdit: () => _openForm(e),
-                      onDelete: () async {
-                        try {
-                          await ref.read(warehouseRepositoryProvider).deleteExpense(e.id);
-                          showMessage(l10n.deleted);
-                          _refresh();
-                        } on Object catch (err) {
-                          showMessage(failureText(l10n, err), isError: true);
-                        }
-                      },
-                    )
-                : null,
+            // Bosish ham amallarni ochadi — bosib turishni bilmaganlar uchun.
+            onTap: actions,
+            onLongPress: actions,
             title: Text(e.name),
             subtitle: Text([Fmt.date(e.date), ?e.note].join(' · ')),
             trailing: Column(
@@ -122,7 +126,8 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
               ],
             ),
           ),
-        ),
+        );
+        },
       ),
     );
   }

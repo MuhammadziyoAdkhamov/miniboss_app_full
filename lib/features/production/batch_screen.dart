@@ -72,21 +72,28 @@ class _BatchScreenState extends ConsumerState<BatchScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final value = ref.watch(batchProvider(widget.batchId));
-    final access = ref.watch(accessProvider(Section.production));
+    final role = ref.watch(sessionProvider).me.role;
+    final isBoss = role == Role.boss;
+    // Ruxsat partiyaning o'z filiali bo'yicha: bu sahifada filial tanlash
+    // yo'q, boshliq "Hammasi" da ham shu partiyaga yoza oladi; bosh
+    // manager 2-/3-filial partiyasini baribir faqat ko'radi.
+    final access = value.hasValue
+        ? accessFor(role, Section.production, value.requireValue.branchId)
+        : Access.edit;
     final canEdit = access == Access.edit;
-    final isBoss = ref.watch(sessionProvider).me.role == Role.boss;
     final title = value.hasValue ? value.requireValue.code : l10n.batch;
     return SectionScaffold(
       section: Section.production,
       title: title,
       showBranchPicker: false,
+      accessOverride: access,
       body: AsyncView(
         value: value,
         onRetry: _reload,
         builder: (batch) => RefreshIndicator(
           onRefresh: () async => _reload(),
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
             children: [
               _Header(batch: batch),
               if (batch.cost != null) ...[
@@ -228,7 +235,7 @@ class BatchCostCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              Flexible(
+              Expanded(
                 child: Text(
                   Fmt.uzs(value),
                   textAlign: TextAlign.end,
@@ -295,7 +302,7 @@ class BatchCostCard extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      Flexible(
+                      Expanded(
                         flex: 2,
                         child: Text(
                           '${Fmt.uzs(s.amount)} (${Fmt.integer(s.unit)} / ${l10n.pcsUnit})',
@@ -528,6 +535,7 @@ class _History extends ConsumerWidget {
         children: [
           for (final r in batch.records) ...[
             ListTile(
+              onTap: canEdit ? () => _actions(context, ref, r) : null,
               onLongPress: canEdit ? () => _actions(context, ref, r) : null,
               leading: Icon(
                 r.isDefect ? Icons.report_gmailerrorred : Icons.check_circle_outline,
