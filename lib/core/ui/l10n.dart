@@ -61,6 +61,15 @@ extension EnumLabels on AppLocalizations {
           role == Role.headManager ? navAssistantsActivity : navActivity,
       };
 
+  /// Pastki menyu uchun qisqa nom (bir qatorga sig'adi). Ekran sarlavhasi
+  /// va "Yana" ro'yxati to'liq nomni ([section]) ishlatadi.
+  String tabLabel(Section s, {Role? role}) => switch (s) {
+        Section.production => tabProduction,
+        Section.finished => tabFinished,
+        Section.sellerStock => tabSellerStock,
+        _ => section(s, role: role),
+      };
+
   /// `2026-12` → `Dekabr 2026`.
   String monthLabel(DateTime month) {
     final names = monthNames.split(',');

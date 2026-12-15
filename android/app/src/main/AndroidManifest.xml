@@ -1,6 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Release APK serverga ulanishi uchun shart (debug'da Flutter o'zi qo'shadi). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- "Internet yo'q" chizig'i uchun (connectivity_plus). -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <application
-        android:label="miniboss_tikuv_sexi"
+        android:label="MINIBOSS"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

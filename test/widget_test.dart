@@ -35,7 +35,9 @@ void main() {
       final nav = find.byType(NavigationBar);
       expect(nav, findsOneWidget);
       expect(find.descendant(of: nav, matching: find.text('Sotuv')), findsOneWidget);
-      expect(find.descendant(of: nav, matching: find.text('Zaxiram va narxlar')), findsOneWidget);
+      // Pastki menyuda qisqa nom; to'liq nom — tooltip va sarlavhada.
+      expect(find.descendant(of: nav, matching: find.text('Zaxira')), findsOneWidget);
+      expect(find.byTooltip('Zaxiram va narxlar'), findsOneWidget);
       expect(find.descendant(of: nav, matching: find.text('Mijozlar')), findsOneWidget);
       expect(find.text('Hodimlar'), findsNothing);
       expect(find.text('Statistika'), findsNothing);

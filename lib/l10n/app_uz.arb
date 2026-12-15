@@ -115,7 +115,24 @@
   "navUsers": "Foydalanuvchilar",
   "navActivity": "Faoliyat lentasi",
   "navAssistantsActivity": "Yordamchilar faoliyati",
+  "packedOf": "Tayyor: {done} / {total} dona",
+  "@packedOf": {
+    "placeholders": {
+      "done": {"type": "String"},
+      "total": {"type": "String"}
+    }
+  },
+  "allPacked": "Hammasi qadoqlandi",
+  "notCutYet": "Hali bichilmagan",
+  "nothingWaiting": "Kutayotgan ish yo'q",
+  "quickActions": "Tezkor amallar",
+  "tabProduction": "Partiyalar",
+  "tabFinished": "Tayyor",
+  "tabSellerStock": "Zaxira",
   "loginSubtitle": "Tikuv sexi boshqaruvi",
+  "loginWelcome": "Xush kelibsiz",
+  "loginPrompt": "Telefon raqamingiz va parolingizni kiriting",
+  "loginHelp": "Parolni unutgan bo'lsangiz, boshliqqa murojaat qiling — u yangi parol beradi.",
   "password": "Parol",
   "showPassword": "Parolni ko'rsatish",
   "hidePassword": "Parolni yashirish",

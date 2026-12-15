@@ -1,12 +1,12 @@
 {
-    "name": "miniboss_tikuv_sexi",
-    "short_name": "miniboss_tikuv_sexi",
+    "name": "MINIBOSS — Tikuv sexi boshqaruvi",
+    "short_name": "MINIBOSS",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#0B1B3F",
+    "theme_color": "#0B1B3F",
+    "description": "Tikuv sexi: xomashyo, ishlab chiqarish, ombor, sotuv va oylik.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

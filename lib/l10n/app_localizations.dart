@@ -640,11 +640,77 @@ abstract class AppLocalizations {
   /// **'Yordamchilar faoliyati'**
   String get navAssistantsActivity;
 
+  /// No description provided for @packedOf.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tayyor: {done} / {total} dona'**
+  String packedOf(String done, String total);
+
+  /// No description provided for @allPacked.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hammasi qadoqlandi'**
+  String get allPacked;
+
+  /// No description provided for @notCutYet.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hali bichilmagan'**
+  String get notCutYet;
+
+  /// No description provided for @nothingWaiting.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kutayotgan ish yo\'q'**
+  String get nothingWaiting;
+
+  /// No description provided for @quickActions.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tezkor amallar'**
+  String get quickActions;
+
+  /// No description provided for @tabProduction.
+  ///
+  /// In uz, this message translates to:
+  /// **'Partiyalar'**
+  String get tabProduction;
+
+  /// No description provided for @tabFinished.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tayyor'**
+  String get tabFinished;
+
+  /// No description provided for @tabSellerStock.
+  ///
+  /// In uz, this message translates to:
+  /// **'Zaxira'**
+  String get tabSellerStock;
+
   /// No description provided for @loginSubtitle.
   ///
   /// In uz, this message translates to:
   /// **'Tikuv sexi boshqaruvi'**
   String get loginSubtitle;
+
+  /// No description provided for @loginWelcome.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xush kelibsiz'**
+  String get loginWelcome;
+
+  /// No description provided for @loginPrompt.
+  ///
+  /// In uz, this message translates to:
+  /// **'Telefon raqamingiz va parolingizni kiriting'**
+  String get loginPrompt;
+
+  /// No description provided for @loginHelp.
+  ///
+  /// In uz, this message translates to:
+  /// **'Parolni unutgan bo\'lsangiz, boshliqqa murojaat qiling — u yangi parol beradi.'**
+  String get loginHelp;
 
   /// No description provided for @password.
   ///

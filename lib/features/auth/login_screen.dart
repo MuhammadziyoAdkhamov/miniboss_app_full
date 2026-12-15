@@ -5,7 +5,9 @@ import '../../core/auth/auth_controller.dart';
 import '../../core/network/api_failure.dart';
 import '../../core/ui/l10n.dart';
 import '../../core/ui/messenger.dart';
+import '../../core/ui/theme.dart';
 import '../../core/ui/widgets/fields.dart';
+import '../../core/ui/widgets/common.dart';
 import '../../core/ui/widgets/form_panel.dart';
 
 /// 1. Kirish: Login*, Parol* (ko'rsatish tugmasi bilan), "Kirish".
@@ -54,105 +56,200 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = Theme.of(context).colorScheme;
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: AutofillGroup(
-                child: Form(
-                  key: _formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+    final wide = Breakpoints.isWide(context);
+    final form = AutofillGroup(
+      child: Form(
+        key: _formKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(l10n.loginWelcome, style: Theme.of(context).textTheme.headlineSmall),
+            const SizedBox(height: 4),
+            Text(
+              l10n.loginPrompt,
+              style: const TextStyle(fontSize: 16, color: AppColors.ink2),
+            ),
+            const SizedBox(height: 24),
+            TextInput(
+              controller: _login,
+              label: l10n.phoneNumber,
+              required: true,
+              autofocus: true,
+              prefixIcon: Icons.phone_iphone_rounded,
+              keyboardType: TextInputType.phone,
+              textInputAction: TextInputAction.next,
+              autofillHints: const [AutofillHints.telephoneNumber],
+            ),
+            const SizedBox(height: 6),
+            Padding(
+              padding: const EdgeInsets.only(left: 4),
+              child: Text(
+                l10n.phoneHint,
+                style: const TextStyle(fontSize: 14, color: AppColors.ink2),
+              ),
+            ),
+            const SizedBox(height: 14),
+            TextInput(
+              controller: _password,
+              label: l10n.password,
+              required: true,
+              obscure: _obscure,
+              prefixIcon: Icons.lock_outline_rounded,
+              textInputAction: TextInputAction.done,
+              autofillHints: const [AutofillHints.password],
+              onSubmitted: (_) => _submit(),
+              suffix: IconButton(
+                tooltip: _obscure ? l10n.showPassword : l10n.hidePassword,
+                onPressed: () => setState(() => _obscure = !_obscure),
+                icon: Icon(
+                  _obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                ),
+              ),
+            ),
+            if (_error != null) ...[
+              const SizedBox(height: 14),
+              Semantics(
+                liveRegion: true,
+                child: Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: AppColors.dangerSoft,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
                     children: [
-                      CircleAvatar(
-                        radius: 36,
-                        backgroundColor: scheme.primary,
-                        child: Icon(
-                          Icons.checkroom,
-                          size: 36,
-                          color: scheme.onPrimary,
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      Text(
-                        l10n.appTitle,
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.headlineSmall
-                            ?.copyWith(fontWeight: FontWeight.w800),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        l10n.loginSubtitle,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: scheme.onSurfaceVariant,
-                        ),
-                      ),
-                      const SizedBox(height: 32),
-                      TextInput(
-                        controller: _login,
-                        label: l10n.phoneNumber,
-                        required: true,
-                        autofocus: true,
-                        keyboardType: TextInputType.phone,
-                        textInputAction: TextInputAction.next,
-                        autofillHints: const [AutofillHints.telephoneNumber],
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        l10n.phoneHint,
-                        style: TextStyle(fontSize: 14, color: scheme.onSurfaceVariant),
-                      ),
-                      const SizedBox(height: 16),
-                      TextInput(
-                        controller: _password,
-                        label: l10n.password,
-                        required: true,
-                        obscure: _obscure,
-                        textInputAction: TextInputAction.done,
-                        autofillHints: const [AutofillHints.password],
-                        onSubmitted: (_) => _submit(),
-                        suffix: IconButton(
-                          tooltip: _obscure
-                              ? l10n.showPassword
-                              : l10n.hidePassword,
-                          onPressed: () =>
-                              setState(() => _obscure = !_obscure),
-                          icon: Icon(
-                            _obscure
-                                ? Icons.visibility_outlined
-                                : Icons.visibility_off_outlined,
+                      const Icon(Icons.error_outline_rounded, color: AppColors.danger),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          _error!,
+                          style: const TextStyle(
+                            color: AppColors.danger,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
-                      ),
-                      if (_error != null) ...[
-                        const SizedBox(height: 12),
-                        Semantics(
-                          liveRegion: true,
-                          child: Text(
-                            _error!,
-                            style: TextStyle(color: scheme.error, fontSize: 16),
-                          ),
-                        ),
-                      ],
-                      const SizedBox(height: 24),
-                      SaveButton(
-                        label: l10n.signIn,
-                        loading: _loading,
-                        onPressed: _submit,
                       ),
                     ],
                   ),
                 ),
               ),
+            ],
+            const SizedBox(height: 22),
+            SaveButton(
+              label: l10n.signIn,
+              loading: _loading,
+              onPressed: _submit,
             ),
+            const SizedBox(height: 16),
+            Text(
+              l10n.loginHelp,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 14, color: AppColors.ink2, height: 1.35),
+            ),
+          ],
+        ),
+      ),
+    );
+    final brand = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const BrandMark(size: 76),
+        const SizedBox(height: 18),
+        const Text(
+          'MINIBOSS',
+          style: TextStyle(
+            fontSize: 32,
+            fontWeight: FontWeight.w800,
+            letterSpacing: 3,
+            color: Colors.white,
           ),
         ),
+        const SizedBox(height: 4),
+        Text(
+          l10n.loginSubtitle,
+          style: const TextStyle(fontSize: 16, color: Color(0xFFB9C7E6)),
+        ),
+      ],
+    );
+    return Scaffold(
+      backgroundColor: AppColors.navy,
+      body: DecoratedBox(
+        decoration: const BoxDecoration(
+          gradient: RadialGradient(
+            center: Alignment(0, -1.1),
+            radius: 1.3,
+            colors: [Color(0xFF2452B0), AppColors.navy2, AppColors.navy],
+            stops: [0, 0.35, 1],
+          ),
+        ),
+        child: wide
+            ? SafeArea(
+                child: Center(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      children: [
+                        brand,
+                        const SizedBox(height: 32),
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 440),
+                          child: Container(
+                            padding: const EdgeInsets.fromLTRB(28, 28, 28, 24),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(28),
+                              boxShadow: const [
+                                BoxShadow(color: Color(0x66000000), blurRadius: 40, offset: Offset(0, 20)),
+                              ],
+                            ),
+                            child: form,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              )
+            : LayoutBuilder(
+                builder: (context, c) => SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: c.maxHeight),
+                    child: IntrinsicHeight(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Expanded(
+                            child: SafeArea(
+                              bottom: false,
+                              child: Center(
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 28),
+                                  child: brand,
+                                ),
+                              ),
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.fromLTRB(
+                              24,
+                              28,
+                              24,
+                              20 + MediaQuery.paddingOf(context).bottom,
+                            ),
+                            decoration: const BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
+                            ),
+                            child: form,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
       ),
     );
   }
@@ -164,7 +261,23 @@ class SplashScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    return const Scaffold(
+      backgroundColor: AppColors.navy,
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            BrandMark(size: 76),
+            SizedBox(height: 28),
+            SizedBox(
+              width: 28,
+              height: 28,
+              child: CircularProgressIndicator(strokeWidth: 3, color: Colors.white),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 

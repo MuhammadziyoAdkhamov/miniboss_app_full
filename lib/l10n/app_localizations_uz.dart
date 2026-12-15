@@ -291,7 +291,43 @@ class AppLocalizationsUz extends AppLocalizations {
   String get navAssistantsActivity => 'Yordamchilar faoliyati';
 
   @override
+  String packedOf(String done, String total) {
+    return 'Tayyor: $done / $total dona';
+  }
+
+  @override
+  String get allPacked => 'Hammasi qadoqlandi';
+
+  @override
+  String get notCutYet => 'Hali bichilmagan';
+
+  @override
+  String get nothingWaiting => 'Kutayotgan ish yo\'q';
+
+  @override
+  String get quickActions => 'Tezkor amallar';
+
+  @override
+  String get tabProduction => 'Partiyalar';
+
+  @override
+  String get tabFinished => 'Tayyor';
+
+  @override
+  String get tabSellerStock => 'Zaxira';
+
+  @override
   String get loginSubtitle => 'Tikuv sexi boshqaruvi';
+
+  @override
+  String get loginWelcome => 'Xush kelibsiz';
+
+  @override
+  String get loginPrompt => 'Telefon raqamingiz va parolingizni kiriting';
+
+  @override
+  String get loginHelp =>
+      'Parolni unutgan bo\'lsangiz, boshliqqa murojaat qiling — u yangi parol beradi.';
 
   @override
   String get password => 'Parol';

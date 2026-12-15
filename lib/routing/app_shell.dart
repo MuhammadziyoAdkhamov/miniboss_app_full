@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -7,6 +7,7 @@ import '../core/domain/enums.dart';
 import '../core/network/connectivity.dart';
 import '../core/ui/l10n.dart';
 import '../core/ui/theme.dart';
+import '../core/ui/widgets/common.dart';
 import 'menu.dart';
 
 /// Ilova qobig'i. Ekran kengligiga qarab:
@@ -77,7 +78,7 @@ class AppShell extends ConsumerWidget {
                 ),
               ),
             ),
-            const VerticalDivider(width: 1),
+            const VerticalDivider(width: 1, color: AppColors.separator),
             Expanded(child: body),
           ],
         ),
@@ -90,57 +91,90 @@ class AppShell extends ConsumerWidget {
     final inRest = selected >= visible.length;
     return Scaffold(
       body: body,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: selected < 0 ? 0 : (inRest ? visible.length : selected),
-        onDestinationSelected: (i) {
-          if (i < visible.length) {
-            context.go(visible[i].path);
-          } else {
-            _showMore(context, rest, role);
-          }
-        },
-        destinations: [
-          for (final item in visible)
-            NavigationDestination(
-              icon: Icon(item.icon),
-              selectedIcon: Icon(item.selectedIcon),
-              label: l10n.section(item.section, role: role),
-            ),
-          if (overflow)
-            NavigationDestination(
-              icon: const Icon(Icons.more_horiz),
-              label: l10n.more,
-            ),
-        ],
-      ),
-    );
-  }
-
-  void _showMore(BuildContext context, List<NavItem> rest, Role role) {
-    final l10n = context.l10n;
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      builder: (sheetContext) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final item in rest)
-              ListTile(
-                leading: Icon(item.icon),
-                title: Text(l10n.section(item.section, role: role)),
-                selected: location.startsWith(item.path),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  context.go(item.path);
-                },
+      bottomNavigationBar: DecoratedBox(
+        decoration: const BoxDecoration(
+          border: Border(top: BorderSide(color: AppColors.separator)),
+        ),
+        child: NavigationBar(
+          selectedIndex: selected < 0 ? 0 : (inRest ? visible.length : selected),
+          onDestinationSelected: (i) {
+            if (i < visible.length) {
+              context.go(visible[i].path);
+            } else {
+              _showMore(context, rest, role);
+            }
+          },
+          destinations: [
+            for (final item in visible)
+              NavigationDestination(
+                icon: Icon(item.icon),
+                selectedIcon: Icon(item.selectedIcon),
+                label: l10n.tabLabel(item.section, role: role),
+                tooltip: l10n.section(item.section, role: role),
               ),
-            const SizedBox(height: 8),
+            if (overflow)
+              NavigationDestination(
+                icon: const Icon(Icons.grid_view_rounded),
+                label: l10n.more,
+              ),
           ],
         ),
       ),
     );
   }
+
+  /// "Yana": qolgan bo'limlar — iOS uslubidagi guruhlangan ro'yxat.
+  void _showMore(BuildContext context, List<NavItem> rest, Role role) {
+    final l10n = context.l10n;
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppColors.background,
+      builder: (sheetContext) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
+                child: Text(l10n.more, style: Theme.of(context).textTheme.titleLarge),
+              ),
+              Card(
+                child: Column(
+                  children: [
+                    for (final (i, item) in rest.indexed) ...[
+                      if (i > 0) const Divider(indent: 68),
+                      ListTile(
+                        minTileHeight: 62,
+                        leading: IconBadge(item.icon, color: _tints[i % _tints.length], size: 38),
+                        title: Text(l10n.section(item.section, role: role)),
+                        trailing: const Icon(Icons.chevron_right_rounded, color: AppColors.ink3),
+                        selected: location.startsWith(item.path),
+                        onTap: () {
+                          Navigator.pop(sheetContext);
+                          context.go(item.path);
+                        },
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  static const _tints = [
+    AppColors.violet,
+    AppColors.teal,
+    AppColors.primary,
+    AppColors.pink,
+    AppColors.warning,
+    AppColors.indigo,
+  ];
 }
 
 class _RailHeader extends StatelessWidget {
@@ -150,22 +184,32 @@ class _RailHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final logo = CircleAvatar(
-      backgroundColor: scheme.primary,
-      child: Icon(Icons.checkroom, color: scheme.onPrimary),
-    );
+    const logo = BrandMark();
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12),
+      padding: const EdgeInsets.fromLTRB(8, 16, 8, 20),
       child: extended
-          ? Row(
+          ? const Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 logo,
-                const SizedBox(width: 12),
-                Text(
-                  context.l10n.appTitle,
-                  style: Theme.of(context).textTheme.titleMedium,
+                SizedBox(width: 12),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'MINIBOSS',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.2,
+                        color: AppColors.ink,
+                      ),
+                    ),
+                    Text(
+                      'Tikuv sexi',
+                      style: TextStyle(fontSize: 13, color: AppColors.ink2),
+                    ),
+                  ],
                 ),
               ],
             )

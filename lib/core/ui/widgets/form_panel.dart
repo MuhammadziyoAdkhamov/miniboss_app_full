@@ -30,7 +30,9 @@ Future<T?> openFormPanel<T>(
           width: 520,
           height: double.infinity,
           child: Material(
-            elevation: 8,
+            elevation: 16,
+            color: Colors.white,
+            shadowColor: const Color(0x660B1B3F),
             child: SafeArea(
               child: _PanelBody(title: title, builder: builder),
             ),
@@ -68,7 +70,12 @@ Future<T?> openFormPanel<T>(
     MaterialPageRoute(
       fullscreenDialog: true,
       builder: (pageContext) => Scaffold(
-        appBar: AppBar(title: Text(title)),
+        backgroundColor: Colors.white,
+        appBar: AppBar(
+          title: Text(title),
+          backgroundColor: Colors.white,
+          centerTitle: true,
+        ),
         body: SafeArea(top: false, child: builder(pageContext)),
       ),
     ),
@@ -92,7 +99,7 @@ class _PanelBody extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 8, 8),
+          padding: EdgeInsetsDirectional.fromSTEB(20, showClose ? 10 : 0, 8, 10),
           child: Row(
             children: [
               Expanded(
@@ -105,7 +112,8 @@ class _PanelBody extends StatelessWidget {
                 IconButton(
                   tooltip: context.l10n.close,
                   onPressed: () => Navigator.of(context).pop(),
-                  icon: const Icon(Icons.close),
+                  style: IconButton.styleFrom(backgroundColor: AppColors.fill),
+                  icon: const Icon(Icons.close_rounded, color: AppColors.ink2),
                 ),
             ],
           ),
@@ -164,9 +172,11 @@ class FormScaffold extends StatelessWidget {
               ],
             ),
           ),
-          Material(
-            elevation: 4,
-            color: Theme.of(context).colorScheme.surface,
+          DecoratedBox(
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              border: Border(top: BorderSide(color: AppColors.separator)),
+            ),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
               child: Column(

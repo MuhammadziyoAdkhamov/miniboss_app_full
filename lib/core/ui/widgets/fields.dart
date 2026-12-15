@@ -27,6 +27,7 @@ class TextInput extends StatelessWidget {
     this.onSubmitted,
     this.autofocus = false,
     this.autofillHints,
+    this.prefixIcon,
   });
 
   final TextEditingController controller;
@@ -43,10 +44,17 @@ class TextInput extends StatelessWidget {
   final ValueChanged<String>? onSubmitted;
   final bool autofocus;
   final Iterable<String>? autofillHints;
+  final IconData? prefixIcon;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    // Parol, telefon va login maydonlarida klaviatura harfni o'zi katta
+    // qilmasin va so'z taklif qilmasin — aks holda parol buziladi.
+    final plain = obscure ||
+        keyboardType == TextInputType.phone ||
+        keyboardType == TextInputType.emailAddress ||
+        keyboardType == TextInputType.number;
     return TextFormField(
       controller: controller,
       autofocus: autofocus,
@@ -56,12 +64,15 @@ class TextInput extends StatelessWidget {
       textInputAction: textInputAction,
       onFieldSubmitted: onSubmitted,
       autofillHints: autofillHints,
-      style: const TextStyle(fontSize: 17),
-      textCapitalization: TextCapitalization.sentences,
+      autocorrect: !plain,
+      enableSuggestions: !plain,
+      style: const TextStyle(fontSize: 17, color: AppColors.ink),
+      textCapitalization: plain ? TextCapitalization.none : TextCapitalization.sentences,
       decoration: InputDecoration(
         labelText: required ? req(label) : label,
         errorText: serverError,
         suffixIcon: suffix,
+        prefixIcon: prefixIcon == null ? null : Icon(prefixIcon, size: 22),
       ),
       onChanged: onChanged,
       validator: (v) {
@@ -194,7 +205,7 @@ class DateInput extends StatelessWidget {
       button: true,
       label: label,
       child: InkWell(
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(14),
         onTap: () async {
           final now = DateTime.now();
           final picked = await showDatePicker(
@@ -208,11 +219,11 @@ class DateInput extends StatelessWidget {
         child: InputDecorator(
           decoration: InputDecoration(
             labelText: required ? req(label) : label,
-            suffixIcon: const Icon(Icons.calendar_today_outlined),
+            suffixIcon: const Icon(Icons.calendar_month_rounded, color: AppColors.primary),
           ),
           child: Text(
             value == null ? '—' : Fmt.date(value!),
-            style: const TextStyle(fontSize: 17),
+            style: const TextStyle(fontSize: 17, color: AppColors.ink),
           ),
         ),
       ),

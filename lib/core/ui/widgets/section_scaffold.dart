@@ -60,7 +60,7 @@ class SectionScaffold extends ConsumerWidget {
         ? FloatingActionButton.extended(
             heroTag: '${section.name}-add',
             onPressed: onAdd,
-            icon: const Icon(Icons.add),
+            icon: const Icon(Icons.add_rounded, size: 26),
             label: Text(addLabel ?? context.l10n.add),
           )
         : null;
@@ -71,19 +71,103 @@ class SectionScaffold extends ConsumerWidget {
         floatingActionButton: fab,
       );
     }
+    final actionWidgets = [
+      ...actions,
+      if (showBranchPicker) const BranchPicker(),
+      const ProfileMenu(),
+      const SizedBox(width: 8),
+    ];
+    // iOS "katta sarlavha": telefondagi asosiy (orqaga qaytilmaydigan)
+    // ekranlarda sarlavha tugmalar ostida alohida qatorda turadi — uzun
+    // nom ham, filial tanlash ham sig'adi.
+    final isRoot = !(ModalRoute.of(context)?.impliesAppBarDismissal ?? false);
+    final largeTitle = isRoot && !Breakpoints.isWide(context);
+    if (largeTitle) {
+      final bottomHeight = bottom?.preferredSize.height ?? 0;
+      return Scaffold(
+        appBar: AppBar(
+          toolbarHeight: 52,
+          automaticallyImplyLeading: false,
+          actions: actionWidgets,
+          bottom: PreferredSize(
+            preferredSize: Size.fromHeight(50 + bottomHeight),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  height: 50,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                    child: Align(
+                      alignment: AlignmentDirectional.bottomStart,
+                      child: Semantics(
+                        header: true,
+                        child: Text(
+                          title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.headlineMedium,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                ?bottom,
+              ],
+            ),
+          ),
+        ),
+        body: content,
+        floatingActionButton: fab,
+      );
+    }
     return Scaffold(
       appBar: AppBar(
-        title: Text(title),
+        title: Text(
+          title,
+          style: isRoot ? Theme.of(context).textTheme.headlineSmall : null,
+        ),
+        toolbarHeight: isRoot ? 68 : null,
         bottom: bottom,
-        actions: [
-          ...actions,
-          if (showBranchPicker) const BranchPicker(),
-          const ProfileMenu(),
-          const SizedBox(width: 4),
-        ],
+        actions: actionWidgets,
       ),
       body: content,
       floatingActionButton: fab,
+    );
+  }
+}
+
+/// Ekran tepasidagi yumaloq izoh kartochkasi (ko'rish rejimi va h.k.).
+class _Notice extends StatelessWidget {
+  const _Notice({required this.icon, required this.text, required this.bg, required this.fg});
+
+  final IconData icon;
+  final String text;
+  final Color bg;
+  final Color fg;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        width: double.infinity,
+        margin: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(14)),
+        child: Row(
+          children: [
+            Icon(icon, color: fg, size: 22),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                text,
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: fg),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -95,27 +179,11 @@ class ViewOnlyBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return Semantics(
-      liveRegion: true,
-      child: Container(
-        width: double.infinity,
-        color: scheme.tertiaryContainer,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        child: Row(
-          children: [
-            Icon(Icons.visibility_outlined, color: scheme.onTertiaryContainer),
-            const SizedBox(width: 8),
-            Text(
-              context.l10n.viewOnly,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: scheme.onTertiaryContainer,
-              ),
-            ),
-          ],
-        ),
-      ),
+    return _Notice(
+      icon: Icons.visibility_outlined,
+      text: context.l10n.viewOnly,
+      bg: scheme.tertiaryContainer,
+      fg: scheme.onTertiaryContainer,
     );
   }
 }
@@ -127,22 +195,11 @@ class PickBranchBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return Container(
-      width: double.infinity,
-      color: scheme.secondaryContainer,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      child: Row(
-        children: [
-          Icon(Icons.info_outline, color: scheme.onSecondaryContainer),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              context.l10n.pickBranchToEdit,
-              style: TextStyle(fontSize: 15, color: scheme.onSecondaryContainer),
-            ),
-          ),
-        ],
-      ),
+    return _Notice(
+      icon: Icons.info_outline_rounded,
+      text: context.l10n.pickBranchToEdit,
+      bg: scheme.secondaryContainer,
+      fg: scheme.onSecondaryContainer,
     );
   }
 }
@@ -164,26 +221,53 @@ class BranchPicker extends ConsumerWidget {
       for (final b in auth.branches) b.id,
     ];
     String label(int? id) => id == null ? l10n.allBranches : auth.branchName(id);
-    final compact = !Breakpoints.isWide(context);
     return PopupMenuButton<int?>(
       tooltip: l10n.branch,
       initialValue: selected,
+      position: PopupMenuPosition.under,
       onSelected: (v) => ref.read(selectedBranchProvider.notifier).select(v),
       itemBuilder: (_) => [
         for (final o in options)
           PopupMenuItem<int?>(
             value: o,
             height: 52,
-            child: Text(label(o), style: const TextStyle(fontSize: 17)),
+            child: Row(
+              children: [
+                Icon(
+                  o == selected ? Icons.check_rounded : null,
+                  color: AppColors.primary,
+                  size: 22,
+                ),
+                const SizedBox(width: 10),
+                Text(label(o), style: const TextStyle(fontSize: 17)),
+              ],
+            ),
           ),
       ],
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        child: Chip(
-          avatar: const Icon(Icons.store_mall_directory_outlined, size: 20),
-          label: Text(
-            compact && selected != null ? '$selected' : label(selected),
-            style: const TextStyle(fontSize: 15),
+      child: Semantics(
+        button: true,
+        label: '${l10n.branch}: ${label(selected)}',
+        excludeSemantics: true,
+        child: Container(
+          height: 40,
+          margin: const EdgeInsets.symmetric(horizontal: 4),
+          padding: const EdgeInsets.only(left: 12, right: 8),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: AppColors.border),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.storefront_rounded, size: 20, color: AppColors.primary),
+              const SizedBox(width: 6),
+              Text(
+                label(selected),
+                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.ink),
+              ),
+              const Icon(Icons.expand_more_rounded, size: 22, color: AppColors.ink2),
+            ],
           ),
         ),
       ),
@@ -202,11 +286,22 @@ class ProfileMenu extends ConsumerWidget {
     final l10n = context.l10n;
     return PopupMenuButton<String>(
       tooltip: l10n.profile,
-      icon: CircleAvatar(
-        radius: 18,
+      position: PopupMenuPosition.under,
+      icon: Container(
+        width: 38,
+        height: 38,
+        alignment: Alignment.center,
+        decoration: const BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [AppColors.navy2, AppColors.navy],
+          ),
+        ),
         child: Text(
-          auth.me.fullName.isEmpty ? '?' : auth.me.fullName[0],
-          style: const TextStyle(fontWeight: FontWeight.w700),
+          auth.me.fullName.isEmpty ? '?' : auth.me.fullName.characters.first.toUpperCase(),
+          style: const TextStyle(fontWeight: FontWeight.w700, color: Colors.white, fontSize: 16),
         ),
       ),
       onSelected: (v) async {
